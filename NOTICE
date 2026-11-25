@@ -1,0 +1,33 @@
+poe-filter-local third-party notices
+
+Exiled Exchange 2 (EE2) - MIT License
+  https://github.com/kvan7/Exiled-Exchange-2  (branch master)
+  Ported from commit cca30662bf31eaf38bd711e2ec1a6b899a06c40e (2026-09-06)
+
+Portions of the item parser, game-data loader, item/stat data
+(public/data/en/items.ndjson, public/data/en/stats.ndjson, client strings),
+test fixtures (src/parser/__fixtures__, taken from EE2 renderer/specs/Parser/items.ts)
+and trade-query / filter logic (src/trade-query) are derived from Exiled Exchange 2.
+Derived files carry a header comment referencing this NOTICE.
+
+MIT License
+
+Copyright (c) 2020 Alexander Drozdov
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

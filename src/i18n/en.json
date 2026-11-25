@@ -1,0 +1,101 @@
+{
+  "app": {
+    "title": "PoE2 Price Checker",
+    "ready": "Ready",
+    "loading": "Loading item data...",
+    "dataError": "Failed to load item data. Restart the app.",
+    "hint": "Hover an item in game and press Ctrl+Alt+C (Ctrl+C works for currency) to price check it.",
+    "noLeague": "No league selected. Open Settings and pick one."
+  },
+  "currency": { "divine": "div", "exalted": "ex" },
+  "pause": {
+    "active": "Watching",
+    "paused": "Paused",
+    "pause": "Pause",
+    "resume": "Resume"
+  },
+  "limit": {
+    "title": "Trade API rate limit",
+    "idle": "Rate: idle",
+    "usage": "Rate {{used}}/{{max}}",
+    "blocked": "Rate limited: {{secs}}s"
+  },
+  "price": {
+    "title": "Market price",
+    "loading": "Looking up price...",
+    "noAggregator": "No aggregator price for this item.",
+    "searchTrade": "Search trade",
+    "listings": "{{count}} listings",
+    "updated": "updated {{when}}",
+    "stale": "stale"
+  },
+  "filters": {
+    "title": "Trade filters",
+    "search": "Search",
+    "searching": "Searching...",
+    "noLeague": "Pick a league first",
+    "blocked": "Rate limited",
+    "min": "min",
+    "max": "max",
+    "unrecognized": "unrecognized",
+    "item": {
+      "itemLevel": "Item level",
+      "quality": "Quality",
+      "gemLevel": "Gem level",
+      "mapTier": "Waystone tier",
+      "areaLevel": "Area level",
+      "stackSize": "Stack size"
+    },
+    "element": {
+      "label": "Element",
+      "any": "Any",
+      "fire": "Fire",
+      "cold": "Cold",
+      "lightning": "Lightning"
+    }
+  },
+  "listings": {
+    "title": "Listings",
+    "price": "Currency",
+    "amount": "Amount",
+    "listed": "Listed",
+    "total": "{{count}} total results",
+    "loadMore": "Load 10 more",
+    "noResults": "No results. Try unticking some filters or widening ranges."
+  },
+  "error": {
+    "rateLimited": "Rate limited. Retry in {{secs}}s.",
+    "network": "Network error. Check your connection.",
+    "badQuery": "The trade site rejected this query (400). Try fewer or different filters.",
+    "upstream": "The trade site returned an error ({{status}}).",
+    "io": "Could not read or write local files.",
+    "unknown": "Something went wrong.",
+    "retry": "Retry",
+    "render": "Could not display this item."
+  },
+  "parse": {
+    "title": "Cannot read item",
+    "copyRaw": "Copy raw text",
+    "copied": "Copied",
+    "error": {
+      "empty": "Clipboard is empty. Copy an item with Ctrl+Alt+C in game.",
+      "too_long": "Clipboard text is too long to be an item.",
+      "wrong_language": "Only the English game client is supported.",
+      "unknown": "This item is not in the game data yet.",
+      "parse_error": "Could not parse this item. Make sure you copied it with Ctrl+Alt+C."
+    }
+  },
+  "settings": {
+    "open": "Settings",
+    "title": "Settings",
+    "league": "League",
+    "reloadLeagues": "Reload leagues",
+    "language": "Language",
+    "ninjaTtl": "Price cache (minutes)",
+    "debug": "Debug logging",
+    "save": "Save",
+    "cancel": "Cancel",
+    "saveFailed": "Could not save settings.",
+    "recovered": "Settings file was corrupt and has been reset to defaults."
+  }
+}

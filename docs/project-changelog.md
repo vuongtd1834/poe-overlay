@@ -1,0 +1,47 @@
+# Changelog
+
+## 0.1.0 (unreleased) - 2026-11-26: review fixes
+
+Two review rounds on the MVP (2026-11-25 review, 2026-11-26 re-review). Tests: 258 TS (was 194), 94 Rust (was 89 after round 1).
+
+### Changed
+
+- Rate limit: gate refuses waits > 4 s (`Throttled` -> `RateLimited`, request not sent). Banner shows a live countdown; Retry only at 0 and only on click.
+- `rate-limit-state` event payload is `RateLimitState[]` (array). UI reducer replaces its map; non-array payloads ignored.
+- `leagues_list(force)`: Reload forces a network fetch. Empty lists are never cached. Fetch errors fall back to a stale list; 429 falls back to stale unless forced.
+- Trade search requires a league: Search is disabled with "Pick a league first"; the Rust command rejects a blank league before touching the limiter.
+- Price keys: `price-overview-key-refiner.ts` routes Essence, Delirium, Abyss, Expedition, Breach, Idol, Rune, Breachstone and similar items to their poe.ninja overview. Artifacts, coinage, splinters (except Breach) and Verisium stay unpriced. A test checks every emitted key exists in the Rust map.
+- Settings TTL is clamped to 5..1440 min and applied live; debug logging toggles live.
+- `AppError::Io` added (data dir, settings save, cache and lock writes) with EN/VI messages.
+
+### Fixed
+
+- Settings: single writer (`SettingsStore`) with mutex-guarded read-modify-write. Concurrent saves, pause toggles and window moves no longer lose each other's updates. Corrupt-file `recovered` flag reported to the UI exactly once, even after startup recovery.
+- Rate limiter: sliding windows run on monotonic time, so a wall-clock step back cannot reopen a window. Persisted lock expiry stays epoch-based.
+- 429 with `Retry-After` of 0 or missing header reports the real remaining lock.
+- Atomic writes for settings, locks, price cache and leagues via a shared helper with unique temp files.
+- Window: minimised sentinel position `(-32000,-32000)` is never saved; pending position flushed on close.
+- Settings dialog saves the league shown in the select (`draft.league || leagues[0]`).
+- Min filter inputs: clearing a value drops the filter; typing re-enables it; input resyncs when re-enabled.
+- Badge rendering wrapped in an error boundary.
+- Poisoned locks recovered instead of panicking. `eprintln!` replaced by `log::warn!`.
+- Stray agent-memory directory removed from `src-tauri/`.
+
+### Removed
+
+- `stableStringify` from the public index; `should_emit` paused parameter (now tested) and stale comments cleaned up.
+
+### Verified
+
+- poe.ninja PoE2 overview types live (HTTP 200): Currency, Fragments, Essences, Breach, Delirium, Abyss, Expedition, Ritual, Idols, UncutGems, Runes, SoulCores.
+- poe.ninja league names equal trade2 league ids.
+- Property filter ids (`equipment_filters`, `map_filters`) live.
+
+## 0.1.0 (unreleased) - 2026-11-25
+
+- Scaffold Tauri 2 + React + TS; rate limiter; trade2 client; EE2 parser/query-builder port; poe.ninja provider; clipboard watcher, settings, window placement; EN/VI UI.
+- Phase 09: release-windows workflow (draft release, unsigned), anti-ban check script in CI, debug outbound request counter (`app.log`), generated icon set, docs, Windows smoke checklist.
+
+## Windows smoke results
+
+Pending (see [windows-smoke-checklist.md](./windows-smoke-checklist.md)). Record PASS/FAIL per check here once run.

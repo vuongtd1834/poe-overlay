@@ -1,0 +1,101 @@
+{
+  "app": {
+    "title": "PoE2 Kiểm tra giá",
+    "ready": "Sẵn sàng",
+    "loading": "Đang tải dữ liệu vật phẩm...",
+    "dataError": "Không tải được dữ liệu vật phẩm. Hãy khởi động lại ứng dụng.",
+    "hint": "Rê chuột vào vật phẩm trong game và nhấn Ctrl+Alt+C (tiền tệ dùng Ctrl+C) để kiểm tra giá.",
+    "noLeague": "Chưa chọn league. Mở Cài đặt để chọn."
+  },
+  "currency": { "divine": "div", "exalted": "ex" },
+  "pause": {
+    "active": "Đang theo dõi",
+    "paused": "Tạm dừng",
+    "pause": "Tạm dừng",
+    "resume": "Tiếp tục"
+  },
+  "limit": {
+    "title": "Giới hạn tốc độ API giao dịch",
+    "idle": "Giới hạn: rảnh",
+    "usage": "Giới hạn {{used}}/{{max}}",
+    "blocked": "Bị giới hạn: {{secs}}s"
+  },
+  "price": {
+    "title": "Giá thị trường",
+    "loading": "Đang tra giá...",
+    "noAggregator": "Không có giá từ trang tổng hợp cho vật phẩm này.",
+    "searchTrade": "Tìm trên trade",
+    "listings": "{{count}} bài đăng",
+    "updated": "cập nhật {{when}}",
+    "stale": "cũ"
+  },
+  "filters": {
+    "title": "Bộ lọc trade",
+    "search": "Tìm kiếm",
+    "searching": "Đang tìm...",
+    "noLeague": "Hãy chọn league trước",
+    "blocked": "Bị giới hạn tốc độ",
+    "min": "tối thiểu",
+    "max": "tối đa",
+    "unrecognized": "không nhận diện được",
+    "item": {
+      "itemLevel": "Cấp vật phẩm",
+      "quality": "Phẩm chất",
+      "gemLevel": "Cấp ngọc",
+      "mapTier": "Bậc waystone",
+      "areaLevel": "Cấp khu vực",
+      "stackSize": "Số lượng chồng"
+    },
+    "element": {
+      "label": "Nguyên tố",
+      "any": "Bất kỳ",
+      "fire": "Lửa",
+      "cold": "Băng",
+      "lightning": "Sét"
+    }
+  },
+  "listings": {
+    "title": "Danh sách bán",
+    "price": "Tiền tệ",
+    "amount": "Số lượng",
+    "listed": "Đăng lúc",
+    "total": "Tổng {{count}} kết quả",
+    "loadMore": "Tải thêm 10",
+    "noResults": "Không có kết quả. Thử bỏ bớt bộ lọc hoặc nới rộng khoảng giá trị."
+  },
+  "error": {
+    "rateLimited": "Bị giới hạn tốc độ. Thử lại sau {{secs}}s.",
+    "network": "Lỗi mạng. Kiểm tra kết nối của bạn.",
+    "badQuery": "Trang trade từ chối truy vấn này (400). Thử ít bộ lọc hơn hoặc khác đi.",
+    "upstream": "Trang trade trả về lỗi ({{status}}).",
+    "io": "Không đọc hoặc ghi được tệp cục bộ.",
+    "unknown": "Đã xảy ra lỗi.",
+    "retry": "Thử lại",
+    "render": "Không thể hiển thị vật phẩm này."
+  },
+  "parse": {
+    "title": "Không đọc được vật phẩm",
+    "copyRaw": "Sao chép văn bản gốc",
+    "copied": "Đã sao chép",
+    "error": {
+      "empty": "Clipboard trống. Hãy sao chép vật phẩm bằng Ctrl+Alt+C trong game.",
+      "too_long": "Văn bản trong clipboard quá dài để là vật phẩm.",
+      "wrong_language": "Chỉ hỗ trợ client game tiếng Anh.",
+      "unknown": "Vật phẩm này chưa có trong dữ liệu game.",
+      "parse_error": "Không phân tích được vật phẩm. Hãy chắc chắn bạn đã sao chép bằng Ctrl+Alt+C."
+    }
+  },
+  "settings": {
+    "open": "Cài đặt",
+    "title": "Cài đặt",
+    "league": "League",
+    "reloadLeagues": "Tải lại league",
+    "language": "Ngôn ngữ",
+    "ninjaTtl": "Bộ nhớ đệm giá (phút)",
+    "debug": "Ghi log gỡ lỗi",
+    "save": "Lưu",
+    "cancel": "Hủy",
+    "saveFailed": "Không lưu được cài đặt.",
+    "recovered": "Tệp cài đặt bị hỏng và đã được đặt lại mặc định."
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+target/
+*.log
+.env
+src-tauri/gen/
+
+# Local AI tooling config
+.claude/
+CLAUDE.md

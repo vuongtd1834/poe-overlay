@@ -1,0 +1,1069 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`parseItem: fixtures > armour-high-value-rare-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Body Armour",
+  "corrupted": false,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "rune",
+      [
+        "#% increased Armour, Evasion and Energy Shield",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Armour",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Armour",
+        "#% increased Armour",
+      ],
+    ],
+    [
+      "desecrated",
+      [
+        "# to Armour",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Strength",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Duration of Bleeding on You",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Hits against you have #% reduced Critical Damage Bonus",
+      ],
+    ],
+  ],
+  "quality": 20,
+  "rarity": "Rare",
+  "ref": "Soldier Cuirass",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > bow-three-augments snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Bow",
+  "corrupted": true,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "rune",
+      [
+        "#% increased Physical Damage",
+        "Bow Attacks fire # additional Arrows",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "#% increased Projectile Range",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "desecrated",
+      [
+        "Adds # to # Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Adds # to # Fire Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Attack Speed",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Leeches #% of Physical Damage as Life",
+      ],
+    ],
+    [
+      "crafted",
+      [
+        "#% to Critical Hit Chance",
+      ],
+    ],
+  ],
+  "quality": 20,
+  "rarity": "Rare",
+  "ref": "Obliterator Bow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > charm-quality snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Charm",
+  "corrupted": false,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "implicit",
+      [
+        "Used when you are affected by a Slow",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Recover # Life when Used",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Charges",
+      ],
+    ],
+  ],
+  "quality": 14,
+  "rarity": "Magic",
+  "ref": "Silver Charm",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > fractured-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Bow",
+  "corrupted": false,
+  "itemLevel": 81,
+  "mods": [
+    [
+      "rune",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "#% increased Projectile Range",
+      ],
+    ],
+    [
+      "fractured",
+      [
+        "Adds # to # Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+        "# to Accuracy Rating",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% chance to gain Onslaught on Killing Hits with this Weapon",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Level of all Attack Skills",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Critical Hit Chance",
+      ],
+    ],
+  ],
+  "quality": 25,
+  "rarity": "Rare",
+  "ref": "Obliterator Bow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > fractured-item-no-mod-marked snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Bow",
+  "corrupted": false,
+  "itemLevel": 81,
+  "mods": [
+    [
+      "rune",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "#% increased Projectile Range",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Adds # to # Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+        "# to Accuracy Rating",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% chance to gain Onslaught on Killing Hits with this Weapon",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Level of all Attack Skills",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Critical Hit Chance",
+      ],
+    ],
+  ],
+  "quality": 25,
+  "rarity": "Rare",
+  "ref": "Obliterator Bow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > high-damage-rare-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Crossbow",
+  "corrupted": false,
+  "itemLevel": 82,
+  "mods": [
+    [
+      "rune",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "Grenade Skills Fire an additional Projectile",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Physical Damage",
+        "# to Accuracy Rating",
+      ],
+    ],
+    [
+      "desecrated",
+      [
+        "Adds # to # Physical Damage",
+      ],
+    ],
+    [
+      "fractured",
+      [
+        "#% increased Attack Speed",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Level of all Projectile Skills",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Loads an additional bolt",
+      ],
+    ],
+  ],
+  "quality": 29,
+  "rarity": "Rare",
+  "ref": "Siege Crossbow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > item-all-the-modifier-types snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Crossbow",
+  "corrupted": true,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "enchant",
+      [
+        "#% increased Elemental Damage with Attacks",
+      ],
+    ],
+    [
+      "rune",
+      [
+        "#% increased Physical Damage",
+        "Gain # Mana per enemy killed",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "Loads an additional bolt",
+      ],
+    ],
+    [
+      "skill",
+      [
+        "Grants Skill: Level # Cackling Companions",
+      ],
+    ],
+    [
+      "fractured",
+      [
+        "Adds # to # Lightning Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Adds # to # Physical Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Elemental Damage with Attacks",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Leeches #% of Physical Damage as Mana",
+      ],
+    ],
+    [
+      "desecrated",
+      [
+        "Gain # Mana per enemy killed",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Attack Speed",
+      ],
+    ],
+  ],
+  "quality": 20,
+  "rarity": "Rare",
+  "ref": "Gemini Crossbow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > magic-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Two Hand Mace",
+  "corrupted": false,
+  "itemLevel": 32,
+  "mods": [
+    [
+      "explicit",
+      [
+        "Adds # to # Lightning Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Strength",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Magic",
+  "ref": "Temple Maul",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > meta-skill-gem snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Gem",
+  "corrupted": false,
+  "itemLevel": undefined,
+  "mods": [],
+  "quality": undefined,
+  "rarity": undefined,
+  "ref": "Mirage Archer",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > new-explicit-type-definitions snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Amulet",
+  "corrupted": false,
+  "itemLevel": 81,
+  "mods": [
+    [
+      "enchant",
+      [
+        "Allocates #",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "#% increased Rarity of Items found",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Spirit",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to maximum Mana",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Spell Damage",
+      ],
+    ],
+    [
+      "fractured",
+      [
+        "#% to Cold Resistance",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Level of all Spell Skills",
+      ],
+    ],
+    [
+      "desecrated",
+      [
+        "#% to Fire and Chaos Resistances",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Gold Amulet",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > normal-item snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Helmet",
+  "corrupted": false,
+  "itemLevel": 81,
+  "mods": [],
+  "quality": 9,
+  "rarity": "Normal",
+  "ref": "Divine Crown",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > normal-shield snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Shield",
+  "corrupted": false,
+  "itemLevel": 54,
+  "mods": [
+    [
+      "skill",
+      [],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Normal",
+  "ref": "Polished Targe",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > rare-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Bow",
+  "corrupted": false,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "explicit",
+      [
+        "Adds # to # Lightning Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Adds # to # Fire Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Adds # to # Cold Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Accuracy Rating",
+        "#% increased Light Radius",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Rider Bow",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > rare-map snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Map",
+  "corrupted": false,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "explicit",
+      [
+        "Area has patches of Shocked Ground",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Monster Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Monsters fire # additional Projectiles",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Monsters have #% increased Critical Hit Chance",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Waystone (Tier 14)",
+  "unidentified": false,
+  "unknown": [
+    "+26(26-30)% to Monster Critical Damage Bonus",
+  ],
+}
+`;
+
+exports[`parseItem: fixtures > rare-map-fake-all-props snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Map",
+  "corrupted": true,
+  "itemLevel": 79,
+  "mods": [
+    [
+      "explicit",
+      [
+        "#% increased Monster Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Monsters are Armoured",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Players are periodically Cursed with Temporal Chains",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Monsters have #% increased Ailment Threshold",
+        "Monsters have #% increased Stun Threshold",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Players gain #% reduced Flask Charges",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Monsters Break Armour equal to #% of Physical Damage dealt",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Waystone (Tier 16)",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > rare-with-implicit snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Ring",
+  "corrupted": false,
+  "itemLevel": 79,
+  "mods": [
+    [
+      "implicit",
+      [
+        "#% to all Elemental Resistances",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Evasion Rating",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Strength",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Mana Regeneration Rate",
+        "#% increased Light Radius",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Cold Resistance",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Prismatic Ring",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > requires-one-attribute snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Boots",
+  "corrupted": false,
+  "itemLevel": 68,
+  "mods": [],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Dunerunner Sandals",
+  "unidentified": true,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > spectre-inc-spirit snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Sceptre",
+  "corrupted": false,
+  "itemLevel": 79,
+  "mods": [
+    [
+      "skill",
+      [
+        "Grants Skill: Level # Purity of Lightning",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Spirit",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Allies in your Presence deal # to # added Attack Lightning Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to maximum Mana",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Mana Regeneration Rate",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Minions have #% increased maximum Life",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Intelligence",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Shrine Sceptre",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > two-implicit-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Belt",
+  "corrupted": false,
+  "itemLevel": 80,
+  "mods": [
+    [
+      "implicit",
+      [
+        "#% reduced Charm Charges used",
+      ],
+    ],
+    [
+      "implicit",
+      [
+        "Has # Charm Slot",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Charm Effect Duration",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to maximum Life",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Fire Resistance",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Strength",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "# to Stun Threshold",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Ornate Belt",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > uncut-skill-gem snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Currency",
+  "corrupted": false,
+  "itemLevel": undefined,
+  "mods": [],
+  "quality": undefined,
+  "rarity": undefined,
+  "ref": "Uncut Skill Gem (Level 19)",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > uncut-spirit-gem snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Currency",
+  "corrupted": false,
+  "itemLevel": undefined,
+  "mods": [],
+  "quality": undefined,
+  "rarity": undefined,
+  "ref": "Uncut Spirit Gem (Level 16)",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > uncut-support-gem snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Currency",
+  "corrupted": false,
+  "itemLevel": undefined,
+  "mods": [],
+  "quality": undefined,
+  "rarity": undefined,
+  "ref": "Uncut Support Gem (Level 5)",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > unidentified-base snapshot 1`] = `
+{
+  "advanced": false,
+  "category": "Wand",
+  "corrupted": false,
+  "itemLevel": 69,
+  "mods": [
+    [
+      "skill",
+      [
+        "Grants Skill: Level # Volatile Dead",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Volatile Wand",
+  "unidentified": true,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > unidentified-tier snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Ring",
+  "corrupted": false,
+  "itemLevel": 54,
+  "mods": [
+    [
+      "implicit",
+      [
+        "#% to Cold Resistance",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Magic",
+  "ref": "Sapphire Ring",
+  "unidentified": true,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > unique-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Focus",
+  "corrupted": false,
+  "itemLevel": 81,
+  "mods": [
+    [
+      "explicit",
+      [
+        "#% increased Energy Shield",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Mana Regeneration Rate while stationary",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Lightning Resistance",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% to Maximum Lightning Resistance",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Mana Regeneration Rate",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Unique",
+  "ref": "The Eternal Spark",
+  "unidentified": false,
+  "unknown": [],
+}
+`;
+
+exports[`parseItem: fixtures > wand-rare-item snapshot 1`] = `
+{
+  "advanced": true,
+  "category": "Wand",
+  "corrupted": false,
+  "itemLevel": 82,
+  "mods": [
+    [
+      "skill",
+      [
+        "Grants Skill: Level # Chaos Bolt",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Chaos Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "Gain #% of Damage as Extra Cold Damage",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Mana Regeneration Rate",
+        "#% increased Light Radius",
+      ],
+    ],
+    [
+      "explicit",
+      [
+        "#% increased Attribute Requirements",
+      ],
+    ],
+  ],
+  "quality": undefined,
+  "rarity": "Rare",
+  "ref": "Withered Wand",
+  "unidentified": false,
+  "unknown": [],
+}
+`;

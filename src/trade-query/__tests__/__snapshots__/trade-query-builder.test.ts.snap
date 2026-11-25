@@ -1,0 +1,1424 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`buildTradeQuery: snapshots > armour-high-value-rare-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "ar": {
+            "min": 2927
+          },
+          "rune_sockets": {
+            "min": 3
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "armour.chest"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_4080418644",
+            "value": {
+              "min": 31
+            }
+          },
+          {
+            "id": "explicit.stat_3855016469",
+            "value": {
+              "min": 40
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > bow-three-augments 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "dps": {
+            "min": 549
+          },
+          "pdps": {
+            "min": 469
+          },
+          "rune_sockets": {
+            "min": 3
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "mirrored": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.bow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_55876295",
+            "value": {
+              "min": 9
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > charm-quality 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "flask.charm"
+          },
+          "quality": {
+            "min": 14
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_2365392475",
+            "value": {
+              "min": 96
+            }
+          },
+          {
+            "id": "explicit.stat_1366840608",
+            "value": {
+              "min": 47
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > fractured-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "pdps": {
+            "min": 562
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.bow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > fractured-item-no-mod-marked 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "pdps": {
+            "min": 562
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.bow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > high-damage-rare-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "pdps": {
+            "min": 1357
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.crossbow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_1202301673",
+            "value": {
+              "min": 7
+            }
+          },
+          {
+            "id": "explicit.stat_1967051901",
+            "value": {
+              "min": 2
+            }
+          }
+        ],
+        "type": "and"
+      },
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_691932474",
+            "value": {
+              "min": 175
+            }
+          },
+          {
+            "id": "explicit.stat_803737631",
+            "value": {
+              "min": 175
+            }
+          }
+        ],
+        "type": "count",
+        "value": {
+          "min": 1
+        }
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > item-all-the-modifier-types 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "dps": {
+            "min": 500
+          },
+          "edps": {
+            "min": 240
+          },
+          "rune_sockets": {
+            "min": 2
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "mirrored": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.crossbow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_387439868",
+            "value": {
+              "min": 100
+            }
+          },
+          {
+            "id": "explicit.stat_669069897",
+            "value": {
+              "min": 7
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > magic-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "dps": {
+            "min": 105
+          },
+          "edps": {
+            "min": 28
+          },
+          "pdps": {
+            "min": 77
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.twomace"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_4080418644",
+            "value": {
+              "min": 7
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > new-explicit-type-definitions 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "accessory.amulet"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "enchant.stat_2954116742|56776",
+            "value": {}
+          },
+          {
+            "id": "explicit.stat_2974417149",
+            "value": {
+              "min": 27
+            }
+          },
+          {
+            "id": "explicit.stat_4220027924",
+            "value": {
+              "min": 36
+            }
+          },
+          {
+            "id": "explicit.stat_124131830",
+            "value": {
+              "min": 3
+            }
+          },
+          {
+            "id": "explicit.stat_378817135",
+            "value": {
+              "min": 15
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > normal-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "fractured_item": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "ilvl": {
+            "min": 81
+          },
+          "rarity": {
+            "option": "normal"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Divine Crown"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > normal-shield 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "fractured_item": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "ilvl": {
+            "min": 54
+          },
+          "rarity": {
+            "option": "normal"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Polished Targe"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > rare-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "dps": {
+            "min": 155
+          },
+          "edps": {
+            "min": 92
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.bow"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_1263695895",
+            "value": {
+              "min": 15
+            }
+          }
+        ],
+        "type": "and"
+      },
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_691932474",
+            "value": {
+              "min": 51
+            }
+          },
+          {
+            "id": "explicit.stat_803737631",
+            "value": {
+              "min": 51
+            }
+          }
+        ],
+        "type": "count",
+        "value": {
+          "min": 1
+        }
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > rare-map 1`] = `
+"{
+  "query": {
+    "filters": {
+      "map_filters": {
+        "filters": {
+          "map_tier": {
+            "max": 14,
+            "min": 14
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "map"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > rare-map-fake-all-props 1`] = `
+"{
+  "query": {
+    "filters": {
+      "map_filters": {
+        "filters": {
+          "map_tier": {
+            "max": 16,
+            "min": 16
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "map"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > rare-with-implicit 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "accessory.ring"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > requires-one-attribute 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "fractured_item": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "ilvl": {
+            "min": 68
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Dunerunner Sandals"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > spectre-inc-spirit 1`] = `
+"{
+  "query": {
+    "filters": {
+      "equipment_filters": {
+        "filters": {
+          "spirit": {
+            "min": 151
+          }
+        }
+      },
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.sceptre"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > two-implicit-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "accessory.belt"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_3299347043",
+            "value": {
+              "min": 150
+            }
+          },
+          {
+            "id": "explicit.stat_4080418644",
+            "value": {
+              "min": 31
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > unidentified-base 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "fractured_item": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "ilvl": {
+            "min": 69
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "skill.volatile_dead",
+            "value": {
+              "min": 15
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Volatile Wand"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > unidentified-tier 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "fractured_item": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "ilvl": {
+            "min": 54
+          },
+          "rarity": {
+            "option": "magic"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "implicit.stat_4220027924",
+            "value": {
+              "min": 22
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Sapphire Ring"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > unique-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      }
+    },
+    "name": "The Eternal Spark",
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "explicit.stat_4015621042",
+            "value": {
+              "min": 54
+            }
+          },
+          {
+            "id": "explicit.stat_1671376347",
+            "value": {
+              "min": 25
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    },
+    "type": "Crystal Focus"
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
+
+exports[`buildTradeQuery: snapshots > wand-rare-item 1`] = `
+"{
+  "query": {
+    "filters": {
+      "misc_filters": {
+        "filters": {
+          "corrupted": {
+            "option": "false"
+          },
+          "mirrored": {
+            "option": "false"
+          },
+          "sanctified": {
+            "option": "false"
+          }
+        }
+      },
+      "trade_filters": {
+        "filters": {
+          "collapse": {
+            "option": "true"
+          }
+        }
+      },
+      "type_filters": {
+        "filters": {
+          "category": {
+            "option": "weapon.wand"
+          },
+          "rarity": {
+            "option": "nonunique"
+          }
+        }
+      }
+    },
+    "stats": [
+      {
+        "filters": [
+          {
+            "id": "skill.chaosbolt",
+            "value": {
+              "min": 20
+            }
+          },
+          {
+            "id": "explicit.stat_2505884597",
+            "value": {
+              "min": 28
+            }
+          },
+          {
+            "id": "explicit.stat_789117908",
+            "value": {
+              "min": 19
+            }
+          },
+          {
+            "id": "explicit.stat_1263695895",
+            "value": {
+              "min": 15
+            }
+          }
+        ],
+        "type": "and"
+      }
+    ],
+    "status": {
+      "option": "securable"
+    }
+  },
+  "sort": {
+    "price": "asc"
+  }
+}"
+`;
