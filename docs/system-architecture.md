@@ -19,7 +19,7 @@ All GGG / poe.ninja HTTP: Rust only (http_client, UA poe-filter-local/<version>,
 
 | Module | Responsibility |
 | --- | --- |
-| `clipboard/` | Polling watcher, `should_emit` (Item Class check, hash dedupe, paused flag). Emits `item-copied`, `watcher-state {paused}`. |
+| `clipboard/` | Polling watcher, `should_emit` (Item Class check, change-only hash compare, paused flag). Emits `item-copied`, `watcher-state {paused}`. |
 | `settings/` | `SettingsStore` (managed `Arc`): single writer, see below. |
 | `window/` | `pick_monitor` (prefer non-primary, else primary); `window_placement` restores saved pos if visible, skips minimised sentinel `(-32000,-32000)`, debounces moves (mpsc worker, flushes on close). |
 | `rate_limit/` | Header-driven limiter (keys `search`, `fetch`, `data`), 70% margin, persisted 429 lock, `async_gate`, `rate-limit-state` snapshots. |

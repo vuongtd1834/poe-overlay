@@ -1,10 +1,10 @@
 //! Polling clipboard watcher (read-only, no OS hooks). Emits `item-copied {text, ts}`.
 //! Non-item clipboard text is dropped immediately: never logged, never stored.
-use super::should_emit::should_emit;
+use super::should_emit::{is_item_text, should_emit};
 use serde::Serialize;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tauri::{AppHandle, Emitter};
 
 const POLL_INTERVAL: Duration = Duration::from_millis(250);
@@ -48,7 +48,7 @@ impl WatcherHandle {
 pub fn spawn(app: AppHandle, handle: WatcherHandle) {
     std::thread::spawn(move || {
         let mut clipboard = None;
-        let mut last: Option<(u64, Instant)> = None;
+        let mut last: Option<u64> = None;
         loop {
             std::thread::sleep(POLL_INTERVAL);
             if handle.is_paused() {
@@ -60,12 +60,24 @@ pub fn spawn(app: AppHandle, handle: WatcherHandle) {
             let Some(cb) = clipboard.as_mut() else {
                 continue;
             };
-            let Ok(text) = cb.get_text() else {
-                continue;
+            let text = match cb.get_text() {
+                Ok(t) => t,
+                // Clipboard now holds non-text (image/files): forget the last item so
+                // re-copying it later is detected as a change.
+                Err(arboard::Error::ContentNotAvailable) => {
+                    last = None;
+                    continue;
+                }
+                // Occupied/transient: keep `last`, retry next tick.
+                Err(_) => continue,
             };
-            let now = Instant::now();
-            if let Some(hash) = should_emit(&text, last, now) {
-                last = Some((hash, now));
+            if !is_item_text(&text) {
+                // Non-item text is dropped, never stored; only the "changed" fact is kept.
+                last = None;
+                continue;
+            }
+            if let Some(hash) = should_emit(&text, last) {
+                last = Some(hash);
                 let ts = SystemTime::now()
                     .duration_since(UNIX_EPOCH)
                     .map(|d| d.as_millis() as u64)

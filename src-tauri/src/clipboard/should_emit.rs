@@ -1,12 +1,14 @@
 //! Pure decision: should a clipboard text be emitted as `item-copied`?
 //! Only item-looking text is ever hashed/kept; everything else is dropped by the caller.
-use std::time::{Duration, Instant};
+//!
+//! The watcher re-reads an UNCHANGED clipboard every poll tick, so emission must be
+//! change-based only. A time window would re-fire the same item periodically and the UI
+//! would wipe its search results and filter edits each time.
 
 pub const ITEM_PREFIX: &str = "Item Class:";
 pub const MAX_ITEM_BYTES: usize = 16 * 1024;
-pub const DEDUPE_WINDOW: Duration = Duration::from_secs(5);
 
-/// FNV-1a 64-bit; stable, dependency-free, enough for dedupe.
+/// FNV-1a 64-bit; stable, dependency-free, enough for change detection.
 pub fn hash_text(text: &str) -> u64 {
     let mut h: u64 = 0xcbf29ce484222325;
     for b in text.as_bytes() {
@@ -16,16 +18,20 @@ pub fn hash_text(text: &str) -> u64 {
     h
 }
 
-/// Returns `Some(hash)` when the text should be emitted.
-pub fn should_emit(text: &str, last: Option<(u64, Instant)>, now: Instant) -> Option<u64> {
-    if text.len() > MAX_ITEM_BYTES || !text.starts_with(ITEM_PREFIX) {
+/// True for PoE item text within the size cap.
+pub fn is_item_text(text: &str) -> bool {
+    text.len() <= MAX_ITEM_BYTES && text.starts_with(ITEM_PREFIX)
+}
+
+/// Returns `Some(hash)` when `text` is an item that differs from the last emitted one.
+/// The caller resets `last` to `None` when the clipboard stops holding an item, so
+/// copying item A, then something else, then A again re-emits A.
+pub fn should_emit(text: &str, last: Option<u64>) -> Option<u64> {
+    if !is_item_text(text) {
         return None;
     }
     let hash = hash_text(text);
-    match last {
-        Some((h, ts)) if h == hash && now.saturating_duration_since(ts) < DEDUPE_WINDOW => None,
-        _ => Some(hash),
-    }
+    (last != Some(hash)).then_some(hash)
 }
 
 #[cfg(test)]
@@ -36,35 +42,41 @@ mod tests {
 
     #[test]
     fn emits_item() {
-        let now = Instant::now();
-        assert_eq!(should_emit(ITEM, None, now), Some(hash_text(ITEM)));
+        assert_eq!(should_emit(ITEM, None), Some(hash_text(ITEM)));
     }
 
     #[test]
     fn ignores_non_item() {
-        assert_eq!(should_emit("hello", None, Instant::now()), None);
-        assert_eq!(should_emit(" Item Class: x", None, Instant::now()), None);
+        assert_eq!(should_emit("hello", None), None);
+        assert_eq!(should_emit(" Item Class: x", None), None);
+        assert!(!is_item_text("hello"));
     }
 
     #[test]
     fn ignores_oversized() {
         let big = format!("{ITEM}{}", "a".repeat(MAX_ITEM_BYTES));
-        assert_eq!(should_emit(&big, None, Instant::now()), None);
+        assert_eq!(should_emit(&big, None), None);
     }
 
     #[test]
-    fn dedupes_within_window_only() {
-        let t0 = Instant::now();
-        let last = Some((hash_text(ITEM), t0));
-        assert_eq!(should_emit(ITEM, last, t0 + Duration::from_secs(4)), None);
-        assert!(should_emit(ITEM, last, t0 + Duration::from_secs(5)).is_some());
+    fn unchanged_clipboard_never_re_emits() {
+        // Regression: a 5s window used to re-emit the same item and clear search results.
+        let last = Some(hash_text(ITEM));
+        for _ in 0..1000 {
+            assert_eq!(should_emit(ITEM, last), None);
+        }
     }
 
     #[test]
     fn different_item_emits_immediately() {
-        let t0 = Instant::now();
-        let last = Some((hash_text(ITEM), t0));
+        let last = Some(hash_text(ITEM));
         let other = "Item Class: Rings\nRarity: Rare";
-        assert!(should_emit(other, last, t0 + Duration::from_secs(1)).is_some());
+        assert_eq!(should_emit(other, last), Some(hash_text(other)));
+    }
+
+    #[test]
+    fn same_item_re_emits_after_reset() {
+        // Caller resets `last` when clipboard held non-item content in between.
+        assert!(should_emit(ITEM, None).is_some());
     }
 }
