@@ -1,5 +1,16 @@
 # Changelog
 
+## Unreleased - 2026-12-05
+
+### Changed
+
+- App/shortcut icon: replaced blue placeholder square with a mirror-currency style icon (gold-framed mirror). Vector source `src-tauri/app-icon.svg`; all sizes regenerated.
+
+### Fixed
+
+- Settings dialog: Save and Cancel buttons were vertically misaligned (`button.primary` top margin inside `.row`).
+- Clipboard watcher re-emitted an unchanged clipboard item every 5 s (time-based dedupe window), wiping trade search results and filter edits ~5 s after each copy. `should_emit` is now change-only: same item never re-fires; clipboard switching to non-item text/non-text resets it so re-copying the same item later still triggers.
+
 ## 0.1.0 (unreleased) - 2026-11-26: review fixes
 
 Two review rounds on the MVP (2026-11-25 review, 2026-11-26 re-review). Tests: 258 TS (was 194), 94 Rust (was 89 after round 1).
