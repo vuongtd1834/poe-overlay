@@ -112,7 +112,7 @@ League names: poe.ninja PoE2 league names equal trade2 league ids (verified), so
 
 ## Security and anti-ban
 
-- Webview CSP: `default-src 'self'; connect-src ipc: http://ipc.localhost; ...`. Capabilities: core only (event, window).
+- Webview CSP: `default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; ...`. Capabilities: core only (event, window). `'self'` in `connect-src` is required: the webview `fetch`es bundled `data/en/*.ndjson` (same origin, no remote).
 - `scripts/check-anti-ban-rules.sh` (CI) checks source for input-hook and process-memory APIs, input crates in `Cargo.toml`, and remote hosts in CSP. See [code-standards.md](./code-standards.md).
 - At most 2 GGG requests per click (search + fetch). Load more = 1 fetch. No preload, no 429 retry.
 - Automated tests never hit real GGG or poe.ninja (wiremock fixtures).
