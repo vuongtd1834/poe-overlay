@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <!-- Source for all app icons: regenerate with `pnpm tauri icon src-tauri/app-icon.svg`.
+       Original artwork: an ornate gold-framed mirror, evoking the "mirror" currency. -->
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1b8"/>
+      <stop offset="0.35" stop-color="#e8b84a"/>
+      <stop offset="0.65" stop-color="#b37a1c"/>
+      <stop offset="1" stop-color="#6e430b"/>
+    </linearGradient>
+    <linearGradient id="goldEdge" x1="1" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#fff4c4"/>
+      <stop offset="0.5" stop-color="#d39a2e"/>
+      <stop offset="1" stop-color="#5c3608"/>
+    </linearGradient>
+    <radialGradient id="glass" cx="0.38" cy="0.32" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.3" stop-color="#e4f0fb"/>
+      <stop offset="0.7" stop-color="#9fb9d6"/>
+      <stop offset="1" stop-color="#4f6a8f"/>
+    </radialGradient>
+    <radialGradient id="halo" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0.6" stop-color="#cfe6ff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#cfe6ff" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="glassClip">
+      <ellipse cx="512" cy="530" rx="258" ry="338"/>
+    </clipPath>
+  </defs>
+
+  <!-- soft glow behind the mirror -->
+  <ellipse cx="512" cy="530" rx="420" ry="490" fill="url(#halo)"/>
+
+  <!-- crest on top of the frame -->
+  <path d="M512 40 L566 128 L640 112 L604 190 L420 190 L384 112 L458 128 Z"
+        fill="url(#gold)" stroke="#4a2c06" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="512" cy="96" r="26" fill="#bfe3ff" stroke="#4a2c06" stroke-width="8"/>
+
+  <!-- outer frame -->
+  <ellipse cx="512" cy="530" rx="330" ry="410" fill="url(#gold)" stroke="#4a2c06" stroke-width="14"/>
+  <!-- inner bevel ring -->
+  <ellipse cx="512" cy="530" rx="284" ry="364" fill="url(#goldEdge)" stroke="#4a2c06" stroke-width="8"/>
+
+  <!-- side and bottom studs -->
+  <g fill="#bfe3ff" stroke="#4a2c06" stroke-width="8">
+    <circle cx="182" cy="530" r="30"/>
+    <circle cx="842" cy="530" r="30"/>
+    <circle cx="512" cy="940" r="30"/>
+  </g>
+
+  <!-- reflective glass -->
+  <ellipse cx="512" cy="530" rx="258" ry="338" fill="url(#glass)" stroke="#3a4f6e" stroke-width="6"/>
+  <g clip-path="url(#glassClip)" fill="#ffffff">
+    <polygon points="250,520 420,180 500,180 330,560" opacity="0.75"/>
+    <polygon points="360,600 540,230 580,230 400,620" opacity="0.5"/>
+    <polygon points="560,880 700,600 740,600 600,900" opacity="0.35"/>
+  </g>
+</svg>

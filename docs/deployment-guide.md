@@ -21,4 +21,4 @@ Name rules in `src/trade-query/price-overview-key-refiner.ts` depend on English 
 
 ## Icons
 
-`pnpm tauri icon <source.png>` (source 1024x1024 recommended; current one is a 32px placeholder upscaled). Keep only desktop icons listed in `tauri.conf.json`.
+Source: `src-tauri/app-icon.svg` (original gold-framed mirror artwork). Regenerate with `pnpm tauri icon src-tauri/app-icon.svg`, then delete the generated `icons/android/` and `icons/ios/` dirs. Keep only desktop icons listed in `tauri.conf.json`.

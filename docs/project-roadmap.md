@@ -34,7 +34,6 @@ Code complete (2026-11-26, after two review-fix rounds). Test suite: 258 TS, 94 
 | Unique / gem aggregator | Unique and gem prices are not on the poe.ninja overview endpoint; needs a separate source or manual mapping |
 | "Update data" button | Re-fetch EE2 game data from inside the app (today: manual recopy, see deployment guide) |
 | Pseudo stat totals | Trade pseudo filters are stubbed |
-| Real hi-res icon | Current icon is a placeholder |
 | poe2scout provider | Trait slot exists; no implementation |
 | Data update automation, code signing | Deferred |
 
