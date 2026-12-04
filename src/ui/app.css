@@ -112,6 +112,10 @@ button.primary {
   border-color: var(--accent);
   margin-top: 8px;
 }
+/* In a button row (e.g. settings Save/Cancel) the top margin would offset the primary button vertically. */
+.row button.primary {
+  margin-top: 0;
+}
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 1px;
