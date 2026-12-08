@@ -42,7 +42,7 @@ Last updated: 2026-11-26.
 3. No `POESESSID` or cookies. Honest UA `poe-filter-local/<version>`.
 4. No automatic retry of 429s. Waits longer than `MAX_GATE_WAIT_MS` (4000 ms) are refused (`Throttled`), not queued. Retry is manual and only after the countdown reaches 0.
 5. No preload of trade calls. One click costs at most 2 GGG requests (search + fetch).
-6. Debug logs record `outbound request #N kind=...` only: no URL, query or item text.
+6. Debug logs record `outbound request #N kind=...` and, for a search rejected with 400, the query body. Never URL or item text; warn-level lines carry only limiter key, status, GGG message and league.
 
 `scripts/check-anti-ban-rules.sh` (run in CI) greps `src/`, `src-tauri/src/`, `public/` (excluding tests and fixtures) for `SetWindowsHookEx|SendInput|keybd_event|mouse_event|enigo|rdev|uiohook|robotjs|POESESSID|ReadProcessMemory|OpenProcess|Client.txt`, checks `Cargo.toml` for input crates, and checks the CSP for remote hosts. Do not write these words in production code or comments.
 

@@ -17,24 +17,24 @@ All GGG / poe.ninja HTTP: Rust only (http_client, UA poe-filter-local/<version>,
 
 ## Rust backend (`src-tauri/src`)
 
-| Module          | Responsibility                                                                                                                                                                                    |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `clipboard/`    | Polling watcher, `should_emit` (Item Class check, change-only hash compare, paused flag). Emits `item-copied`, `watcher-state {paused}`.                                                          |
-| `settings/`     | `SettingsStore` (managed `Arc`): single writer, see below.                                                                                                                                        |
-| `window/`       | `pick_monitor` (prefer non-primary, else primary); `window_placement` restores saved pos if visible, skips minimised sentinel `(-32000,-32000)`, debounces moves (mpsc worker, flushes on close). |
-| `rate_limit/`   | Header-driven limiter (keys `search`, `fetch`, `data`), 70% margin, persisted 429 lock, `async_gate`, `rate-limit-state` snapshots.                                                               |
-| `trade/`        | `TradeClient` (search, fetch, leagues), 3 min search result cache, upstream error mapper.                                                                                                         |
-| `price/`        | `PriceProvider` trait, `PoeNinjaProvider`, disk cache, `overview_category_map`.                                                                                                                   |
-| `commands/`     | Tauri commands (below).                                                                                                                                                                           |
-| `fs_atomic.rs`  | `write_atomic` / `write_json_atomic`: unique tmp name per write, then rename. Used by settings, locks, price cache, leagues.                                                                      |
-| `app_error.rs`  | `AppError` enum shared with UI (below).                                                                                                                                                           |
-| `logging_setup` | `logs/app.log`, 5 MB x 3 rotation. Debug level logs `outbound request #N kind=...` (never URL, query or item text). `apply_debug` switches level live.                                            |
+| Module          | Responsibility                                                                                                                                                                                                                                |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clipboard/`    | Polling watcher, `should_emit` (Item Class check, change-only hash compare, paused flag). Emits `item-copied`, `watcher-state {paused}`.                                                                                                      |
+| `settings/`     | `SettingsStore` (managed `Arc`): single writer, see below.                                                                                                                                                                                    |
+| `window/`       | `pick_monitor` (prefer non-primary, else primary); `window_placement` restores saved pos if visible, skips minimised sentinel `(-32000,-32000)`, debounces moves (mpsc worker, flushes on close).                                             |
+| `rate_limit/`   | Header-driven limiter (keys `search`, `fetch`, `data`), 70% margin, persisted 429 lock, `async_gate`, `rate-limit-state` snapshots.                                                                                                           |
+| `trade/`        | `TradeClient` (search, fetch, leagues), 3 min search result cache, upstream error mapper.                                                                                                                                                     |
+| `price/`        | `PriceProvider` trait, `PoeNinjaProvider`, disk cache, `overview_category_map`.                                                                                                                                                               |
+| `commands/`     | Tauri commands (below).                                                                                                                                                                                                                       |
+| `fs_atomic.rs`  | `write_atomic` / `write_json_atomic`: unique tmp name per write, then rename. Used by settings, locks, price cache, leagues.                                                                                                                  |
+| `app_error.rs`  | `AppError` enum shared with UI (below).                                                                                                                                                                                                       |
+| `logging_setup` | `<install dir>/logs/app.log` (fallback `<data>/logs`), 5 MB x 3 rotation. Warn: upstream/transport/429 failures. Debug: `outbound request #N kind=...`, rejected (400) query body; never URL or item text. `apply_debug` switches level live. |
 
 ### Tauri commands
 
 `trade_search`, `trade_fetch`, `leagues_list(force?)`, `price_lookup`, `get_settings`, `save_settings`, `set_paused`, `get_paused`, `open_trade_search(league, queryId)`.
 
-`open_trade_search` builds `https://www.pathofexile.com/trade2/search/poe2/{league}/{queryId}` in Rust (league url-encoded, query id must be 1-64 ASCII alphanumerics) and opens it in the OS default browser via the `open` crate (Rust only, no shell plugin; makes no request itself). The listings table's last column ("Seller" / "Trade ↗") calls it with the league captured at search time, so the user can contact sellers on the official site. Seller names are still never shown in the app.
+`open_trade_search` builds `https://www.pathofexile.com/trade2/search/poe2/{league}/{queryId}` in Rust (league url-encoded, query id must be 1-4096 base64url chars `[A-Za-z0-9_=-]`; trade2 ids are gzip+base64url of the query) and opens it in the OS default browser via the `open` crate (Rust only, no shell plugin; makes no request itself). The listings table's last column ("Seller" / "Trade ↗") calls it with the league captured at search time, so the user can contact sellers on the official site. Seller names are still never shown in the app.
 
 ### Events
 
@@ -68,7 +68,7 @@ The UI mirrors this in `src/ui/tauri-contract-types.ts`; `src/ui/ui-error.ts` ma
 - **Clocks** (`rate_limit/clock.rs`):
   - `mono_ms()` (`Instant`) drives sliding-window math; it never goes backwards, so wall-clock jumps cannot reopen a window.
   - `now_ms()` (epoch) is used only for persisted lock expiry and cache ages. Converted at persist/load time.
-- **Leagues** (`trade/trade_leagues.rs`): 24 h cache (`<data>/leagues.json`). Empty responses are never cached. On fetch error, the known list (memory or disk) is returned. On 429 the stale list is returned unless `force` is set (Settings "Reload"), in which case the lock is surfaced.
+- **Leagues** (`trade/trade_leagues.rs`): 24 h cache (`<data>/leagues.json`). Empty responses are never cached. On fetch error, the known list (memory or disk) is returned. On 429 the stale list is returned unless `force` is set (Settings "Reload"), in which case the lock is surfaced. The UI re-validates the saved league against every fetched list (`src/ui/league-validation.ts`): if it is empty or no longer listed (ended temp league; trade2 answers 400 "Invalid query" there), `leagues[0]` is saved and a dismissible notice shown. A search 400 triggers one forced reload for this check before the generic "bad query" banner.
 
 ## Settings
 
@@ -123,10 +123,10 @@ League names: poe.ninja PoE2 league names equal trade2 league ids (verified), so
 
 Under `%APPDATA%/poe-filter-local` (Linux dev: XDG data dir):
 
-| Path                                        | Content                                           |
-| ------------------------------------------- | ------------------------------------------------- |
-| `settings.json`, `settings.json.bak`        | User settings; backup after corrupt-file recovery |
-| `rate-limit-locks.json`                     | Persisted 429 penalty locks (epoch ms)            |
-| `leagues.json`                              | Cached trade2 league list (24 h TTL)              |
-| `cache/ninja/<league-slug>/<overview>.json` | poe.ninja overview cache                          |
-| `logs/app.log` (+ rotated)                  | Application log                                   |
+| Path                                        | Content                                                                            |
+| ------------------------------------------- | ---------------------------------------------------------------------------------- |
+| `settings.json`, `settings.json.bak`        | User settings; backup after corrupt-file recovery                                  |
+| `rate-limit-locks.json`                     | Persisted 429 penalty locks (epoch ms)                                             |
+| `leagues.json`                              | Cached trade2 league list (24 h TTL)                                               |
+| `cache/ninja/<league-slug>/<overview>.json` | poe.ninja overview cache                                                           |
+| `logs/app.log` (+ rotated)                  | Application log; only when the install dir is read-only (normally next to the exe) |

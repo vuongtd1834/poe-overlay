@@ -5,7 +5,7 @@ Run on Windows with the EN PoE2 client, using the unsigned installer from the dr
 ## Setup
 
 1. Enable debug in Settings (`debug: true` in `%APPDATA%\poe-filter-local\settings.json`), restart.
-2. Open `%APPDATA%\poe-filter-local\logs\app.log`. Each outbound request logs `outbound request #N kind=<search|fetch|data|ninja>` (no URL/query/item text). Note N before each test; count = delta.
+2. Open `<install dir>\logs\app.log` (per-user install: `%LOCALAPPDATA%\poe-filter-local\logs\app.log`; fallback `%APPDATA%\poe-filter-local\logs\app.log`; the first line names the path). Each outbound request logs `outbound request #N kind=<search|fetch|data|ninja>` (no URL/query/item text). Note N before each test; count = delta.
 
 ## Checks (record PASS/FAIL + date)
 

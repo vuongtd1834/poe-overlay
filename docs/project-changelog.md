@@ -1,5 +1,17 @@
 # Changelog
 
+## Unreleased - 2026-12-08
+
+### Fixed
+
+- "Trade ↗" link failed with "invalid query id". trade2 query ids are now base64url gzip tokens (~150+ chars with `-`/`_`), but `open_trade_search` only accepted 1-64 alphanumerics. It now accepts `[A-Za-z0-9_=-]`, up to 4096 chars.
+- Search failed with 400 "Invalid query" after the temp league ended (before 1.0): the saved league was never re-checked. The saved league is now validated against the league list (A): at startup, and on a search 400, where leagues are force-reloaded once (B). If the saved league is gone, `leagues[0]` is saved and a dismissible "league ended, switched to X" banner replaces the "bad filters" error. A listed league is never changed; an empty list never triggers a switch.
+
+### Changed
+
+- Log file now lives next to the exe (`<install dir>/logs/app.log`), falling back to `%APPDATA%\poe-filter-local\logs` when the install dir is read-only. Startup line records version + log path.
+- Logged at warn: every non-2xx / 429 / transport failure (limiter key + GGG message), search 400 with league, price lookup and open-browser failures. Info: fetched league ids. Debug only: the rejected search query body (item mods, never item text).
+
 ## 0.2.0 - 2026-12-08
 
 ### Added
