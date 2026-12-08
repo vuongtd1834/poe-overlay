@@ -56,14 +56,14 @@ Last updated: 2026-11-26.
 
 ## Tests
 
-| Layer | Tool | Rule |
-| --- | --- | --- |
-| TS unit / UI | Vitest + Testing Library | Fake bridge in `ui/__tests__/fake-bridge.ts` |
-| Parser | Vitest snapshots | Review snapshot diffs before updating |
-| Trade filters | Vitest | Every trade2 id used must be in the allow-list test |
-| Price keys | Vitest | Every key emitted by `aggregatorKeyFor` must exist in Rust `overview_type` |
-| Rust limiter / gate | cargo test | Injected clock, no sleeps longer than needed |
-| Rust HTTP | wiremock | Fixtures only |
+| Layer               | Tool                     | Rule                                                                       |
+| ------------------- | ------------------------ | -------------------------------------------------------------------------- |
+| TS unit / UI        | Vitest + Testing Library | Fake bridge in `ui/__tests__/fake-bridge.ts`                               |
+| Parser              | Vitest snapshots         | Review snapshot diffs before updating                                      |
+| Trade filters       | Vitest                   | Every trade2 id used must be in the allow-list test                        |
+| Price keys          | Vitest                   | Every key emitted by `aggregatorKeyFor` must exist in Rust `overview_type` |
+| Rust limiter / gate | cargo test               | Injected clock, no sleeps longer than needed                               |
+| Rust HTTP           | wiremock                 | Fixtures only                                                              |
 
 ## Commits
 

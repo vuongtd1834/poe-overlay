@@ -9,27 +9,28 @@ Run on Windows with the EN PoE2 client, using the unsigned installer from the dr
 
 ## Checks (record PASS/FAIL + date)
 
-| #   | Check                                                                       | Expected                                                                                      | Result |
-| --- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------ |
-| 1   | Copy a currency item (Ctrl+C)                                               | Price shown, 0 `search/fetch/data` lines (at most 1 `ninja` on cold cache; 0 on warm)         |        |
-| 2   | Copy a rare (Ctrl+Alt+C)                                                    | Filters shown, 0 new requests until Search                                                    |        |
-| 3   | Click Search on the rare                                                    | Exactly 2 requests (`search` + `fetch`)                                                       |        |
+| #   | Check                                                                       | Expected                                                                                                                                      | Result |
+| --- | --------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ------ |
+| 1   | Copy a currency item (Ctrl+C)                                               | Price shown, 0 `search/fetch/data` lines (at most 1 `ninja` on cold cache; 0 on warm)                                                         |        |
+| 2   | Copy a rare (Ctrl+Alt+C)                                                    | Filters shown, 0 new requests until Search                                                                                                    |        |
+| 3   | Click Search on the rare                                                    | Exactly 2 requests (`search` + `fetch`)                                                                                                       |        |
 | 4   | Click Search 6 times rapidly                                                | Waits up to 4 s per slot; longer waits refused with countdown banner; Retry enabled only at 0 (manual). Zero server 429 (no `429` in app.log) |        |
-| 5   | Click Load more                                                             | Exactly 1 `fetch`                                                                             |        |
-| 6   | Repeat the identical query within 3 min                                     | 0 requests (cached)                                                                           |        |
-| 7   | Unplug second monitor / start with one monitor                              | Window opens on primary                                                                       |        |
-| 8   | Move window, quit, move saved position off-screen (edit `windowPos`), start | Falls back to a visible position                                                              |        |
-| 9   | Second monitor present at start                                             | Window opens on non-primary monitor                                                           |        |
-| 10  | Toggle EN/VI in Settings                                                    | All labels switch, persisted                                                                  |        |
-| 11  | Pause toggle, copy an item                                                  | Nothing processed while paused; resumes after unpause                                         |        |
-| 12  | Corrupt `settings.json` (invalid JSON), start                               | Defaults loaded, `settings.json.bak` created, notice shown                                    |        |
-| 13  | Copy non-item text                                                          | Ignored silently                                                                              |        |
-| 14  | Copy item with plain Ctrl+C (non-currency)                                  | Hint to use Ctrl+Alt+C shown                                                                  |        |
-| 15  | Currency/unique/gem lookup latency, warm cache                              | < 500 ms                                                                                      |        |
-| 16  | Clipboard held by another app                                               | No crash; next copy still detected                                                            |        |
-| 17  | Installer: installs, launches, WebView2 present or bootstrapped             | OK                                                                                            |        |
-| 18  | Settings: set cache TTL to 0, then 99999, save (no restart)                 | Stored and shown as 5 and 1440 min; cache TTL applied immediately                              |        |
-| 19  | Settings: "Reload leagues" with network down, after a successful load      | Previous league list kept; app stays usable                                                   |        |
+| 5   | Click Load more                                                             | Exactly 1 `fetch`                                                                                                                             |        |
+| 6   | Repeat the identical query within 3 min                                     | 0 requests (cached)                                                                                                                           |        |
+| 7   | Unplug second monitor / start with one monitor                              | Window opens on primary                                                                                                                       |        |
+| 8   | Move window, quit, move saved position off-screen (edit `windowPos`), start | Falls back to a visible position                                                                                                              |        |
+| 9   | Second monitor present at start                                             | Window opens on non-primary monitor                                                                                                           |        |
+| 10  | Toggle EN/VI in Settings                                                    | All labels switch, persisted                                                                                                                  |        |
+| 11  | Pause toggle, copy an item                                                  | Nothing processed while paused; resumes after unpause                                                                                         |        |
+| 12  | Corrupt `settings.json` (invalid JSON), start                               | Defaults loaded, `settings.json.bak` created, notice shown                                                                                    |        |
+| 13  | Copy non-item text                                                          | Ignored silently                                                                                                                              |        |
+| 14  | Copy item with plain Ctrl+C (non-currency)                                  | Hint to use Ctrl+Alt+C shown                                                                                                                  |        |
+| 15  | Currency/unique/gem lookup latency, warm cache                              | < 500 ms                                                                                                                                      |        |
+| 16  | Clipboard held by another app                                               | No crash; next copy still detected                                                                                                            |        |
+| 17  | Installer: installs, launches, WebView2 present or bootstrapped             | OK                                                                                                                                            |        |
+| 18  | Settings: set cache TTL to 0, then 99999, save (no restart)                 | Stored and shown as 5 and 1440 min; cache TTL applied immediately                                                                             |        |
+| 19  | Settings: "Reload leagues" with network down, after a successful load       | Previous league list kept; app stays usable                                                                                                   |        |
+| 20  | After a Search, click "Trade ↗" in the last listings column                 | Default browser opens the same search on pathofexile.com trade (correct league); 0 new app requests                                           |        |
 
 ## Also verify (unverified at dev time)
 

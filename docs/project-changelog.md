@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased - 2026-12-05
+## 0.2.0 - 2026-12-08
+
+### Added
+
+- Listings table: last column "Seller" with a "Trade ↗" link per row. Opens the current search on the official trade site (`/trade2/search/poe2/{league}/{queryId}`) in the default browser so the seller can be contacted there. New Rust command `open_trade_search` builds and validates the URL (webview cannot open arbitrary URLs); `open` crate added. Open failures show a non-retryable "could not open the trade site" banner; listings and load more are untouched.
 
 ### Changed
 

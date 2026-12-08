@@ -17,42 +17,44 @@ All GGG / poe.ninja HTTP: Rust only (http_client, UA poe-filter-local/<version>,
 
 ## Rust backend (`src-tauri/src`)
 
-| Module | Responsibility |
-| --- | --- |
-| `clipboard/` | Polling watcher, `should_emit` (Item Class check, change-only hash compare, paused flag). Emits `item-copied`, `watcher-state {paused}`. |
-| `settings/` | `SettingsStore` (managed `Arc`): single writer, see below. |
-| `window/` | `pick_monitor` (prefer non-primary, else primary); `window_placement` restores saved pos if visible, skips minimised sentinel `(-32000,-32000)`, debounces moves (mpsc worker, flushes on close). |
-| `rate_limit/` | Header-driven limiter (keys `search`, `fetch`, `data`), 70% margin, persisted 429 lock, `async_gate`, `rate-limit-state` snapshots. |
-| `trade/` | `TradeClient` (search, fetch, leagues), 3 min search result cache, upstream error mapper. |
-| `price/` | `PriceProvider` trait, `PoeNinjaProvider`, disk cache, `overview_category_map`. |
-| `commands/` | Tauri commands (below). |
-| `fs_atomic.rs` | `write_atomic` / `write_json_atomic`: unique tmp name per write, then rename. Used by settings, locks, price cache, leagues. |
-| `app_error.rs` | `AppError` enum shared with UI (below). |
-| `logging_setup` | `logs/app.log`, 5 MB x 3 rotation. Debug level logs `outbound request #N kind=...` (never URL, query or item text). `apply_debug` switches level live. |
+| Module          | Responsibility                                                                                                                                                                                    |
+| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `clipboard/`    | Polling watcher, `should_emit` (Item Class check, change-only hash compare, paused flag). Emits `item-copied`, `watcher-state {paused}`.                                                          |
+| `settings/`     | `SettingsStore` (managed `Arc`): single writer, see below.                                                                                                                                        |
+| `window/`       | `pick_monitor` (prefer non-primary, else primary); `window_placement` restores saved pos if visible, skips minimised sentinel `(-32000,-32000)`, debounces moves (mpsc worker, flushes on close). |
+| `rate_limit/`   | Header-driven limiter (keys `search`, `fetch`, `data`), 70% margin, persisted 429 lock, `async_gate`, `rate-limit-state` snapshots.                                                               |
+| `trade/`        | `TradeClient` (search, fetch, leagues), 3 min search result cache, upstream error mapper.                                                                                                         |
+| `price/`        | `PriceProvider` trait, `PoeNinjaProvider`, disk cache, `overview_category_map`.                                                                                                                   |
+| `commands/`     | Tauri commands (below).                                                                                                                                                                           |
+| `fs_atomic.rs`  | `write_atomic` / `write_json_atomic`: unique tmp name per write, then rename. Used by settings, locks, price cache, leagues.                                                                      |
+| `app_error.rs`  | `AppError` enum shared with UI (below).                                                                                                                                                           |
+| `logging_setup` | `logs/app.log`, 5 MB x 3 rotation. Debug level logs `outbound request #N kind=...` (never URL, query or item text). `apply_debug` switches level live.                                            |
 
 ### Tauri commands
 
-`trade_search`, `trade_fetch`, `leagues_list(force?)`, `price_lookup`, `get_settings`, `save_settings`, `set_paused`, `get_paused`.
+`trade_search`, `trade_fetch`, `leagues_list(force?)`, `price_lookup`, `get_settings`, `save_settings`, `set_paused`, `get_paused`, `open_trade_search(league, queryId)`.
+
+`open_trade_search` builds `https://www.pathofexile.com/trade2/search/poe2/{league}/{queryId}` in Rust (league url-encoded, query id must be 1-64 ASCII alphanumerics) and opens it in the OS default browser via the `open` crate (Rust only, no shell plugin; makes no request itself). The listings table's last column ("Seller" / "Trade ↗") calls it with the league captured at search time, so the user can contact sellers on the official site. Seller names are still never shown in the app.
 
 ### Events
 
-| Event | Payload |
-| --- | --- |
-| `item-copied` | `{ text, ts }` |
-| `watcher-state` | `{ paused }` |
+| Event              | Payload                                                                               |
+| ------------------ | ------------------------------------------------------------------------------------- |
+| `item-copied`      | `{ text, ts }`                                                                        |
+| `watcher-state`    | `{ paused }`                                                                          |
 | `rate-limit-state` | `RateLimitState[]` (JSON array, one entry per limiter key; UI replaces its whole map) |
 
 ### AppError
 
 Serialized as `{ kind, ... }` (camelCase fields):
 
-| kind | Fields | Source |
-| --- | --- | --- |
-| `rate_limited` | `retryAfterSecs` | Penalty lock, gate throttle (wait > 4 s), upstream 429 |
-| `network` | `message` | Transport failure |
-| `upstream` | `status`, `message` | Non-429 HTTP error |
-| `io` | `message` | Data dir create, settings save, cache/lock write |
-| `parse` | `message` | Malformed upstream JSON |
+| kind           | Fields              | Source                                                 |
+| -------------- | ------------------- | ------------------------------------------------------ |
+| `rate_limited` | `retryAfterSecs`    | Penalty lock, gate throttle (wait > 4 s), upstream 429 |
+| `network`      | `message`           | Transport failure                                      |
+| `upstream`     | `status`, `message` | Non-429 HTTP error                                     |
+| `io`           | `message`           | Data dir create, settings save, cache/lock write       |
+| `parse`        | `message`           | Malformed upstream JSON                                |
 
 The UI mirrors this in `src/ui/tauri-contract-types.ts`; `src/ui/ui-error.ts` maps kinds to banner copy.
 
@@ -121,10 +123,10 @@ League names: poe.ninja PoE2 league names equal trade2 league ids (verified), so
 
 Under `%APPDATA%/poe-filter-local` (Linux dev: XDG data dir):
 
-| Path | Content |
-| --- | --- |
-| `settings.json`, `settings.json.bak` | User settings; backup after corrupt-file recovery |
-| `rate-limit-locks.json` | Persisted 429 penalty locks (epoch ms) |
-| `leagues.json` | Cached trade2 league list (24 h TTL) |
-| `cache/ninja/<league-slug>/<overview>.json` | poe.ninja overview cache |
-| `logs/app.log` (+ rotated) | Application log |
+| Path                                        | Content                                           |
+| ------------------------------------------- | ------------------------------------------------- |
+| `settings.json`, `settings.json.bak`        | User settings; backup after corrupt-file recovery |
+| `rate-limit-locks.json`                     | Persisted 429 penalty locks (epoch ms)            |
+| `leagues.json`                              | Cached trade2 league list (24 h TTL)              |
+| `cache/ninja/<league-slug>/<overview>.json` | poe.ninja overview cache                          |
+| `logs/app.log` (+ rotated)                  | Application log                                   |
