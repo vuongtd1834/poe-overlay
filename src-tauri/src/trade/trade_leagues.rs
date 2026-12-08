@@ -36,6 +36,8 @@ impl TradeClient {
         match self.fetch_leagues().await {
             Ok(leagues) if leagues.is_empty() => Ok(known.map(|c| c.leagues).unwrap_or_default()),
             Ok(leagues) => {
+                let ids: Vec<&str> = leagues.iter().map(|l| l.id.as_str()).collect();
+                log::info!("leagues fetched: {ids:?}");
                 let cache = LeagueCache {
                     fetched_at_ms: now,
                     leagues: leagues.clone(),

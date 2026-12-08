@@ -12,5 +12,8 @@ pub async fn price_lookup(
     category: String,
     name: String,
 ) -> Result<Option<PriceEntry>, AppError> {
-    provider.lookup(&league, &category, &name).await
+    provider
+        .lookup(&league, &category, &name)
+        .await
+        .inspect_err(|e| log::warn!("price_lookup ({category}, league {league:?}): {e}"))
 }

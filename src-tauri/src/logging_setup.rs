@@ -1,5 +1,7 @@
-//! File logging with size-based rotation (5MB x 3 files) under `<data>/logs`.
-//! Item text is never logged here; frontend decides debug logging.
+//! File logging with size-based rotation (5MB x 3 files) under `<install dir>/logs`
+//! (next to the exe), falling back to `<data>/logs` when the install dir is read-only
+//! (e.g. a per-machine install under Program Files).
+//! Item text is never logged; rejected trade queries are logged only at debug level.
 use log::{LevelFilter, Log, Metadata, Record};
 use std::fs::{self, File, OpenOptions};
 use std::io::Write;
@@ -61,22 +63,48 @@ pub fn apply_debug(debug: bool) {
     });
 }
 
+/// `<exe dir>/logs` first, then `<data>/logs`.
+fn candidate_log_dirs(data_dir: &Path) -> Vec<PathBuf> {
+    let exe_dir = std::env::current_exe()
+        .ok()
+        .and_then(|p| p.parent().map(Path::to_path_buf));
+    exe_dir
+        .into_iter()
+        .chain(std::iter::once(data_dir.to_path_buf()))
+        .map(|d| d.join("logs"))
+        .collect()
+}
+
+/// Open `<dir>/app.log` in the first writable dir.
+fn open_log_file(dirs: &[PathBuf]) -> Option<(PathBuf, File)> {
+    dirs.iter().find_map(|dir| {
+        fs::create_dir_all(dir).ok()?;
+        let path = dir.join("app.log");
+        let file = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(&path)
+            .ok()?;
+        Some((path, file))
+    })
+}
+
 /// Install the global logger. Errors are ignored (logging must never block startup).
 pub fn init(data_dir: &Path, debug: bool) {
-    let dir = data_dir.join("logs");
-    if fs::create_dir_all(&dir).is_err() {
-        return;
-    }
-    let path = dir.join("app.log");
-    let Ok(file) = OpenOptions::new().create(true).append(true).open(&path) else {
+    let Some((path, file)) = open_log_file(&candidate_log_dirs(data_dir)) else {
         return;
     };
+    let shown = path.display().to_string();
     let logger = RotatingLogger {
         path,
         file: Mutex::new(file),
     };
     if log::set_boxed_logger(Box::new(logger)).is_ok() {
         apply_debug(debug);
+        log::info!(
+            "poe-filter-local v{} started, log file: {shown}",
+            env!("CARGO_PKG_VERSION")
+        );
     }
 }
 
@@ -94,5 +122,31 @@ mod tests {
         rotate(&p);
         assert!(!p.exists());
         assert!(d.join("app.log.1").exists());
+    }
+
+    #[test]
+    fn install_dir_first_then_data_dir() {
+        let dirs = candidate_log_dirs(Path::new("/data/app"));
+        assert_eq!(dirs.last().unwrap(), &PathBuf::from("/data/app/logs"));
+        let exe_dir = std::env::current_exe()
+            .unwrap()
+            .parent()
+            .unwrap()
+            .join("logs");
+        assert_eq!(dirs[0], exe_dir);
+    }
+
+    #[test]
+    fn falls_back_when_first_dir_unusable() {
+        let d = std::env::temp_dir().join(format!("pfl-logdir-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&d);
+        fs::create_dir_all(&d).unwrap();
+        // A regular file where the first dir should be: create_dir_all fails there.
+        let blocker = d.join("blocked");
+        fs::write(&blocker, "x").unwrap();
+        let good = d.join("good");
+        let (path, _) = open_log_file(&[blocker.join("logs"), good.clone()]).unwrap();
+        assert_eq!(path, good.join("app.log"));
+        let _ = fs::remove_dir_all(&d);
     }
 }

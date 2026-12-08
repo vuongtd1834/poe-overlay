@@ -26,7 +26,14 @@ impl TradeClient {
         );
         let body = self
             .send(KEY_SEARCH, self.http.post(url).json(query))
-            .await?;
+            .await
+            .inspect_err(|e| {
+                if matches!(e, AppError::Upstream { status: 400, .. }) {
+                    // Usually an ended league or a filter value trade2 no longer accepts.
+                    log::warn!("search rejected for league {league:?}");
+                    log::debug!("rejected query: {query}");
+                }
+            })?;
         let wire: SearchWire =
             serde_json::from_str(&body).map_err(|e| map_parse_error("search response", e))?;
         let result = SearchResult {

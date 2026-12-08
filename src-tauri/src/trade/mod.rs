@@ -71,10 +71,11 @@ impl TradeClient {
             },
         })?;
         crate::http_client::log_outbound_request(key);
-        let resp = req
-            .send()
-            .await
-            .map_err(upstream_error_mapper::map_transport_error)?;
+        let resp = req.send().await.map_err(|e| {
+            let e = upstream_error_mapper::map_transport_error(e);
+            log::warn!("{key}: {e}");
+            e
+        })?;
         let status = resp.status().as_u16();
         let headers = RateHeaders::from_lookup(|n| {
             resp.headers()
@@ -93,6 +94,7 @@ impl TradeClient {
                     .find(|s| s.key == key)
                     .and_then(|s| s.locked_for_secs)
             });
+            log::warn!("{key}: HTTP 429, retry after {retry_after_secs}s");
             return Err(AppError::RateLimited { retry_after_secs });
         }
         let body = resp
@@ -100,7 +102,9 @@ impl TradeClient {
             .await
             .map_err(upstream_error_mapper::map_transport_error)?;
         if !(200..300).contains(&status) {
-            return Err(upstream_error_mapper::map_status_error(status, &body));
+            let e = upstream_error_mapper::map_status_error(status, &body);
+            log::warn!("{key}: {e}");
+            return Err(e);
         }
         Ok(body)
     }
