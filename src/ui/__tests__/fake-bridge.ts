@@ -37,6 +37,7 @@ export function createFakeBridge(overrides: Partial<TauriBridge> = {}) {
     saveSettings: vi.fn(async (s: Settings) => s),
     setPaused: vi.fn(async () => {}),
     getPaused: vi.fn(async () => false),
+    openTradeSearch: vi.fn(async () => {}),
     onItemCopied: vi.fn(async (cb) => ((copied = cb), () => {})),
     onWatcherState: vi.fn(async (cb) => ((watcher = cb), () => {})),
     onRateLimitState: vi.fn(async (cb) => ((limit = cb), () => {})),

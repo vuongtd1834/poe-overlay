@@ -107,6 +107,7 @@ function AppBody({ bridge, loadGameData }: { bridge: TauriBridge } & ControllerO
             blocked={blocked}
             onLoadMore={() => void c.loadMore()}
             onRetry={() => void c.search()}
+            onOpenTrade={() => void c.openTrade()}
           />
         </RenderErrorBoundary>
       )}

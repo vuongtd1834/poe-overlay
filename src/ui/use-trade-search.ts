@@ -1,4 +1,5 @@
-/** search -> fetch(first 10) -> load more (1 fetch per 10). Stale responses dropped via seq. */
+/** search -> fetch(first 10) -> load more (1 fetch per 10). Stale responses dropped via seq.
+ *  openTrade opens the same query on the trade website (no request from the app itself). */
 import { useCallback, useRef, type Dispatch, type MutableRefObject } from "react";
 import { buildTradeQuery } from "../trade-query";
 import type { Action, AppState } from "./app-state-reducer";
@@ -35,7 +36,15 @@ export function useTradeSearch(
     const seq = ++seqRef.current;
     dispatch({
       type: "search",
-      patch: { status: "loading", ids: [], listings: [], total: 0, queryId: "", error: null },
+      patch: {
+        status: "loading",
+        ids: [],
+        listings: [],
+        total: 0,
+        queryId: "",
+        league: settings.league,
+        error: null,
+      },
     });
     try {
       const query = buildTradeQuery(current.item, current.preset);
@@ -72,5 +81,21 @@ export function useTradeSearch(
     }
   }, [bridge, dispatch, fail, seqRef]);
 
-  return { search, loadMore };
+  /**
+   * Opens the current query on the official trade site. Failure only sets a non-retryable
+   * `open_browser` banner; status/listings are untouched (a load more may be in flight).
+   */
+  const openTrade = useCallback(async () => {
+    const { queryId, league } = stateRef.current.search;
+    if (!queryId || !league) return;
+    try {
+      await bridge.openTradeSearch(league, queryId);
+    } catch (e) {
+      const err = toUiError(e);
+      const message = "message" in err ? err.message : "";
+      dispatch({ type: "search", patch: { error: { kind: "open_browser", message } } });
+    }
+  }, [bridge, dispatch]);
+
+  return { search, loadMore, openTrade };
 }

@@ -30,6 +30,8 @@ export interface TauriBridge {
   saveSettings(settings: Settings): Promise<Settings>;
   setPaused(paused: boolean): Promise<void>;
   getPaused(): Promise<boolean>;
+  /** Opens the official trade2 search page for this query in the OS default browser (URL built in Rust). */
+  openTradeSearch(league: string, queryId: string): Promise<void>;
   onItemCopied(cb: (e: ItemCopiedEvent) => void): Promise<Unlisten>;
   onWatcherState(cb: (e: WatcherStateEvent) => void): Promise<Unlisten>;
   /** Payload is the full limiter snapshot: one entry per key (Rust sends a JSON array). */
@@ -45,6 +47,7 @@ export const realBridge: TauriBridge = {
   saveSettings: (settings) => invoke("save_settings", { settings }),
   setPaused: (paused) => invoke("set_paused", { paused }),
   getPaused: () => invoke("get_paused"),
+  openTradeSearch: (league, queryId) => invoke("open_trade_search", { league, queryId }),
   onItemCopied: (cb) => listen<ItemCopiedEvent>("item-copied", (e) => cb(e.payload)),
   onWatcherState: (cb) => listen<WatcherStateEvent>("watcher-state", (e) => cb(e.payload)),
   onRateLimitState: (cb) => listen<RateLimitState[]>("rate-limit-state", (e) => cb(e.payload)),

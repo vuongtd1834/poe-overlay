@@ -10,7 +10,11 @@ import type {
   Settings,
 } from "./tauri-contract-types";
 
-export type UiError = AppError | { kind: "unknown"; message: string };
+export type UiError =
+  | AppError
+  | { kind: "unknown"; message: string }
+  /** UI-only: opening the trade site in the browser failed (never retried). */
+  | { kind: "open_browser"; message: string };
 
 export type PriceState =
   | { status: "idle" }
@@ -21,6 +25,8 @@ export type PriceState =
 export interface SearchState {
   status: "idle" | "loading" | "loadingMore" | "done" | "error";
   queryId: string;
+  /** League the query was created in; the web link must use it even if settings change later. */
+  league: string;
   ids: string[];
   total: number;
   listings: Listing[];
@@ -59,6 +65,7 @@ export interface AppState {
 export const emptySearch: SearchState = {
   status: "idle",
   queryId: "",
+  league: "",
   ids: [],
   total: 0,
   listings: [],

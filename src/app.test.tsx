@@ -53,6 +53,52 @@ describe("App", () => {
     ]);
   });
 
+  it("trade link opens the query with the league captured at search time", async () => {
+    const fake = await setup({
+      leaguesList: async () => [
+        { id: "Test League", text: "Test League" },
+        { id: "Other League", text: "Other League" },
+      ],
+    });
+    act(() => fake.emitCopied(fixture("rare-item")));
+    const panel = await screen.findByRole("region", { name: "Trade filters" });
+    fireEvent.click(within(panel).getByText("Search"));
+    await screen.findByText("25 total results");
+
+    // Switching league after the search must not change the link (query id belongs to old league).
+    fireEvent.click(screen.getByText("Settings"));
+    const dialog = await screen.findByRole("dialog");
+    fireEvent.change(within(dialog).getByLabelText("League"), {
+      target: { value: "Other League" },
+    });
+    fireEvent.click(within(dialog).getByText("Save"));
+    await waitFor(() =>
+      expect(fake.bridge.saveSettings).toHaveBeenCalledWith(
+        expect.objectContaining({ league: "Other League" }),
+      ),
+    );
+
+    fireEvent.click(screen.getAllByRole("button", { name: OPEN_TRADE })[0]);
+    await waitFor(() => expect(fake.bridge.openTradeSearch).toHaveBeenCalledOnce());
+    expect(vi_calls(fake.bridge.openTradeSearch)).toEqual(["Test League", "q1"]);
+  });
+
+  it("browser open failure: own message, no retry, listings and load more kept", async () => {
+    const fake = await setup({
+      openTradeSearch: async () => Promise.reject({ kind: "io", message: "no browser" }),
+    });
+    act(() => fake.emitCopied(fixture("rare-item")));
+    const panel = await screen.findByRole("region", { name: "Trade filters" });
+    fireEvent.click(within(panel).getByText("Search"));
+    await screen.findByText("25 total results");
+    fireEvent.click(screen.getAllByRole("button", { name: OPEN_TRADE })[0]);
+    const alert = await screen.findByRole("alert");
+    expect(alert.textContent).toContain("Could not open the trade site in your browser.");
+    expect(within(alert).queryByText("Retry")).toBeNull();
+    expect(screen.getAllByRole("button", { name: OPEN_TRADE })).toHaveLength(10);
+    expect((screen.getByText("Load 10 more") as HTMLButtonElement).disabled).toBe(false);
+  });
+
   it("unticking a stat removes it from the built query", async () => {
     const fake = await setup();
     act(() => fake.emitCopied(fixture("rare-item")));
@@ -157,6 +203,7 @@ Right click this item then left click a Magic item to apply it.
 `;
 
 // helpers
+const OPEN_TRADE = "Open this search on the trade site (default browser) to contact the seller";
 import type { Mock } from "vitest";
 function vi_calls(fn: unknown, n = 0): unknown[] {
   return (fn as Mock).mock.calls[n] as unknown[];

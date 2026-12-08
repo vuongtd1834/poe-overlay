@@ -38,6 +38,9 @@ export function ErrorBanner({ error, onRetry }: { error: UiError; onRetry?: () =
         error.status === 400 ? t("error.badQuery") : t("error.upstream", { status: error.status });
       retry = error.status >= 500;
       break;
+    case "open_browser":
+      msg = t("error.openBrowser");
+      break;
     default:
       msg = t("error.unknown");
       retry = true;

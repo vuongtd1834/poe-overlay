@@ -59,6 +59,9 @@
     "price": "Currency",
     "amount": "Amount",
     "listed": "Listed",
+    "link": "Seller",
+    "openTrade": "Trade",
+    "openTradeHint": "Open this search on the trade site (default browser) to contact the seller",
     "total": "{{count}} total results",
     "loadMore": "Load 10 more",
     "noResults": "No results. Try unticking some filters or widening ranges."
@@ -70,6 +73,7 @@
     "upstream": "The trade site returned an error ({{status}}).",
     "io": "Could not read or write local files.",
     "unknown": "Something went wrong.",
+    "openBrowser": "Could not open the trade site in your browser.",
     "retry": "Retry",
     "render": "Could not display this item."
   },

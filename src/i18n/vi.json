@@ -59,6 +59,9 @@
     "price": "Tiền tệ",
     "amount": "Số lượng",
     "listed": "Đăng lúc",
+    "link": "Người bán",
+    "openTrade": "Trade",
+    "openTradeHint": "Mở tìm kiếm này trên trang trade (trình duyệt mặc định) để liên hệ người bán",
     "total": "Tổng {{count}} kết quả",
     "loadMore": "Tải thêm 10",
     "noResults": "Không có kết quả. Thử bỏ bớt bộ lọc hoặc nới rộng khoảng giá trị."
@@ -70,6 +73,7 @@
     "upstream": "Trang trade trả về lỗi ({{status}}).",
     "io": "Không đọc hoặc ghi được tệp cục bộ.",
     "unknown": "Đã xảy ra lỗi.",
+    "openBrowser": "Không mở được trang trade trên trình duyệt.",
     "retry": "Thử lại",
     "render": "Không thể hiển thị vật phẩm này."
   },

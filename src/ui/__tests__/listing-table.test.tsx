@@ -16,6 +16,7 @@ const listing = (id: string, amount: number | null) => ({
 function renderTable(search: SearchState, blocked = false) {
   const onLoadMore = vi.fn();
   const onRetry = vi.fn();
+  const onOpenTrade = vi.fn();
   render(
     <ListingTable
       search={search}
@@ -23,16 +24,17 @@ function renderTable(search: SearchState, blocked = false) {
       blocked={blocked}
       onLoadMore={onLoadMore}
       onRetry={onRetry}
+      onOpenTrade={onOpenTrade}
       now={NOW}
     />,
   );
-  return { onLoadMore, onRetry };
+  return { onLoadMore, onRetry, onOpenTrade };
 }
 
 describe("ListingTable", () => {
   beforeEach(() => void initI18n("en"));
 
-  it("renders price, amount, listed time and total; no seller column", () => {
+  it("renders price, amount, listed time and total; no seller names", () => {
     renderTable({
       ...emptySearch,
       status: "done",
@@ -43,7 +45,26 @@ describe("ListingTable", () => {
     expect(screen.getByText("40 total results")).toBeTruthy();
     expect(screen.getAllByText("3 hours ago")).toHaveLength(2);
     expect(screen.getByText("2.5")).toBeTruthy();
-    expect(screen.queryByText(/seller|account/i)).toBeNull();
+    expect(screen.queryByText(/account/i)).toBeNull();
+  });
+
+  it("last column: one trade-site link per row, each calls onOpenTrade", () => {
+    const { onOpenTrade } = renderTable({
+      ...emptySearch,
+      status: "done",
+      total: 2,
+      ids: ["a", "b"],
+      listings: [listing("a", 1), listing("b", 2)],
+    });
+    const headers = screen.getAllByRole("columnheader");
+    expect(headers[headers.length - 1].textContent).toBe("Seller");
+    const links = screen.getAllByRole("button", {
+      name: "Open this search on the trade site (default browser) to contact the seller",
+    });
+    expect(links[0].textContent).toBe("Trade ↗");
+    expect(links).toHaveLength(2);
+    fireEvent.click(links[1]);
+    expect(onOpenTrade).toHaveBeenCalledOnce();
   });
 
   it("load more calls back, disabled while blocked", () => {

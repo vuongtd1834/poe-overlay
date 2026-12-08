@@ -23,6 +23,8 @@ sha2 = "0.10"
 urlencoding = "2"
 arboard = { version = "3", default-features = false }
 log = { version = "0.4", features = ["std"] }
+# Open trade search page in the OS default browser (Rust side only; no shell plugin).
+open = "5"
 
 [dev-dependencies]
 wiremock = "0.6"
