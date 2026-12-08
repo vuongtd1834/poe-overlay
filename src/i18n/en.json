@@ -5,7 +5,9 @@
     "loading": "Loading item data...",
     "dataError": "Failed to load item data. Restart the app.",
     "hint": "Hover an item in game and press Ctrl+Alt+C (Ctrl+C works for currency) to price check it.",
-    "noLeague": "No league selected. Open Settings and pick one."
+    "noLeague": "No league selected. Open Settings and pick one.",
+    "leagueEnded": "League \"{{from}}\" has ended; switched to \"{{to}}\". Search again or pick another league in Settings.",
+    "dismiss": "OK"
   },
   "currency": { "divine": "div", "exalted": "ex" },
   "pause": {

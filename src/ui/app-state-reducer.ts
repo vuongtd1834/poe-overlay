@@ -1,6 +1,7 @@
 /** Single reducer for all UI state (no Redux/Zustand; YAGNI). */
 import type { ParsedItem } from "../parser";
 import type { FilterNumeric, FilterPreset, PriceRoute, StatFilter } from "../trade-query";
+import type { LeagueSwitchNotice } from "./league-validation";
 import type {
   AppError,
   League,
@@ -53,6 +54,8 @@ export interface AppState {
   settings: Settings | null;
   settingsRecovered: boolean;
   leagues: League[];
+  /** Saved league ended and was replaced automatically; shown until dismissed. */
+  leagueNotice: LeagueSwitchNotice | null;
   paused: boolean;
   limits: Record<string, RateLimitState>;
   limitsReceivedAt: number;
@@ -77,6 +80,7 @@ export const initialState: AppState = {
   settings: null,
   settingsRecovered: false,
   leagues: [],
+  leagueNotice: null,
   paused: false,
   limits: {},
   limitsReceivedAt: 0,
@@ -91,6 +95,7 @@ export type Action =
   | { type: "settings"; settings: Settings; recovered?: boolean }
   | { type: "dismissRecovered" }
   | { type: "leagues"; leagues: League[] }
+  | { type: "leagueNotice"; notice: LeagueSwitchNotice | null }
   | { type: "paused"; paused: boolean }
   /** Full snapshot from Rust; replaces the map so vanished buckets disappear. */
   | { type: "limits"; states: RateLimitState[]; at: number }
@@ -127,6 +132,8 @@ export function reducer(state: AppState, action: Action): AppState {
       return { ...state, settingsRecovered: false };
     case "leagues":
       return { ...state, leagues: action.leagues };
+    case "leagueNotice":
+      return { ...state, leagueNotice: action.notice };
     case "paused":
       return { ...state, paused: action.paused };
     case "limits":

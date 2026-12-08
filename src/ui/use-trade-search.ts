@@ -1,8 +1,9 @@
 /** search -> fetch(first 10) -> load more (1 fetch per 10). Stale responses dropped via seq.
- *  openTrade opens the same query on the trade website (no request from the app itself). */
+ *  openTrade opens the same query on the trade website (no request from the app itself).
+ *  A 400 on search first re-validates the league (ended leagues answer 400 "Invalid query"). */
 import { useCallback, useRef, type Dispatch, type MutableRefObject } from "react";
 import { buildTradeQuery } from "../trade-query";
-import type { Action, AppState } from "./app-state-reducer";
+import { emptySearch, type Action, type AppState } from "./app-state-reducer";
 import type { TauriBridge } from "./tauri-bridge";
 import { isSupersededError, toUiError } from "./ui-error";
 
@@ -13,6 +14,8 @@ export function useTradeSearch(
   state: AppState,
   dispatch: Dispatch<Action>,
   seqRef: MutableRefObject<number>,
+  /** Refreshes leagues; resolves `true` if the saved league had ended and was replaced. */
+  revalidateLeague?: () => Promise<boolean>,
 ) {
   const stateRef = useRef(state);
   stateRef.current = state;
@@ -59,9 +62,17 @@ export function useTradeSearch(
       if (seq !== seqRef.current) return;
       dispatch({ type: "search", patch: { status: "done", listings } });
     } catch (e) {
+      if (seq !== seqRef.current) return;
+      const err = toUiError(e);
+      const badRequest = err.kind === "upstream" && err.status === 400;
+      if (badRequest && revalidateLeague && (await revalidateLeague())) {
+        // The league notice banner explains it; drop the misleading "bad filters" error.
+        if (seq === seqRef.current) dispatch({ type: "search", patch: emptySearch });
+        return;
+      }
       if (seq === seqRef.current) fail(e, false);
     }
-  }, [bridge, dispatch, fail, seqRef]);
+  }, [bridge, dispatch, fail, seqRef, revalidateLeague]);
 
   const loadMore = useCallback(async () => {
     const { search: s } = stateRef.current;

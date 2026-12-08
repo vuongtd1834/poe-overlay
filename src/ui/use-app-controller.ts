@@ -7,6 +7,7 @@ import { createDefaultPreset, routePriceSource } from "../trade-query";
 import { initialState, reducer } from "./app-state-reducer";
 import type { TauriBridge } from "./tauri-bridge";
 import type { Settings } from "./tauri-contract-types";
+import { replacementLeague } from "./league-validation";
 import { toUiError } from "./ui-error";
 import { useTradeSearch } from "./use-trade-search";
 
@@ -24,7 +25,37 @@ export function useAppController(bridge: TauriBridge, opts: ControllerOptions = 
   const dataReady = useRef<Promise<void> | null>(null);
   dataReady.current ??= loadData();
 
-  const trade = useTradeSearch(bridge, state, dispatch, seqRef);
+  /**
+   * Fetch leagues; when the saved league is empty or no longer listed (it ended), save
+   * `leagues[0]` instead. Resolves `true` when the league was switched.
+   */
+  const loadLeagues = useCallback(
+    async (force = false): Promise<boolean> => {
+      try {
+        const leagues = await bridge.leaguesList(force);
+        dispatch({ type: "leagues", leagues });
+        const s = settingsRef.current;
+        const next = s ? replacementLeague(s.league, leagues) : null;
+        if (!s || !next) return false;
+        // Rust merges onto the stored file, so windowPos/paused cannot be clobbered here.
+        const saved = await bridge.saveSettings({ ...s, league: next });
+        settingsRef.current = saved;
+        dispatch({ type: "settings", settings: saved });
+        if (s.league) {
+          dispatch({ type: "leagueNotice", notice: { from: s.league, to: saved.league } });
+        }
+        return true;
+      } catch {
+        /* leagues are optional; Settings shows empty list and user can retry */
+        return false;
+      }
+    },
+    [bridge],
+  );
+  /** Settings "Reload", and after a search 400 (trade2's answer for an ended league). */
+  const reloadLeagues = useCallback(() => loadLeagues(true), [loadLeagues]);
+
+  const trade = useTradeSearch(bridge, state, dispatch, seqRef, reloadLeagues);
 
   const handleCopied = useCallback(
     async (text: string) => {
@@ -64,24 +95,6 @@ export function useAppController(bridge: TauriBridge, opts: ControllerOptions = 
       } catch (e) {
         if (seq === seqRef.current)
           dispatch({ type: "price", price: { status: "error", error: toUiError(e) } });
-      }
-    },
-    [bridge],
-  );
-
-  const loadLeagues = useCallback(
-    async (force = false) => {
-      try {
-        const leagues = await bridge.leaguesList(force);
-        dispatch({ type: "leagues", leagues });
-        const s = settingsRef.current;
-        if (s && !s.league && leagues[0]) {
-          // Rust merges onto the stored file, so windowPos/paused cannot be clobbered here.
-          const saved = await bridge.saveSettings({ ...s, league: leagues[0].id });
-          dispatch({ type: "settings", settings: saved });
-        }
-      } catch {
-        /* leagues are optional; Settings shows empty list and user can retry */
       }
     },
     [bridge],
@@ -142,8 +155,6 @@ export function useAppController(bridge: TauriBridge, opts: ControllerOptions = 
     },
     [bridge],
   );
-
-  const reloadLeagues = useCallback(() => loadLeagues(true), [loadLeagues]);
 
   return { state, dispatch, ...trade, togglePause, saveSettings, reloadLeagues };
 }

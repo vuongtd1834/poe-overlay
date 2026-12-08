@@ -5,7 +5,9 @@
     "loading": "Đang tải dữ liệu vật phẩm...",
     "dataError": "Không tải được dữ liệu vật phẩm. Hãy khởi động lại ứng dụng.",
     "hint": "Rê chuột vào vật phẩm trong game và nhấn Ctrl+Alt+C (tiền tệ dùng Ctrl+C) để kiểm tra giá.",
-    "noLeague": "Chưa chọn league. Mở Cài đặt để chọn."
+    "noLeague": "Chưa chọn league. Mở Cài đặt để chọn.",
+    "leagueEnded": "League \"{{from}}\" đã kết thúc, đã chuyển sang \"{{to}}\". Hãy tìm lại hoặc chọn league khác trong Cài đặt.",
+    "dismiss": "OK"
   },
   "currency": { "divine": "div", "exalted": "ex" },
   "pause": {

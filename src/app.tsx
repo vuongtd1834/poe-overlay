@@ -53,6 +53,14 @@ function AppBody({ bridge, loadGameData }: { bridge: TauriBridge } & ControllerO
         </div>
       </header>
       {state.settings && !state.settings.league && <p className="banner">{t("app.noLeague")}</p>}
+      {state.leagueNotice && (
+        <p className="banner" role="status" data-testid="league-notice">
+          {t("app.leagueEnded", { ...state.leagueNotice })}{" "}
+          <button type="button" onClick={() => dispatch({ type: "leagueNotice", notice: null })}>
+            {t("app.dismiss")}
+          </button>
+        </p>
+      )}
       {state.gameData === "loading" && <p className="muted">{t("app.loading")}</p>}
       {state.gameData === "error" && <p className="banner banner-error">{t("app.dataError")}</p>}
       {settingsOpen && state.settings && (
