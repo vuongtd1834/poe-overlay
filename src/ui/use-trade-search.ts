@@ -36,6 +36,9 @@ export function useTradeSearch(
     const { current, settings } = stateRef.current;
     // No league -> guaranteed 404 that would burn a search slot; never send.
     if (!current || !settings?.league) return;
+    // Clicking Search focused our window; give focus back to the game so the next
+    // Ctrl+Alt+C / mouse copy button reaches PoE2 instead of us. Best effort.
+    bridge.focusGameWindow().catch(() => {});
     const seq = ++seqRef.current;
     dispatch({
       type: "search",

@@ -56,6 +56,7 @@ pub fn run() {
             commands::watcher_commands::set_paused,
             commands::watcher_commands::get_paused,
             commands::browser_commands::open_trade_search,
+            commands::game_window_commands::focus_game_window,
         ])
         .run(tauri::generate_context!())
         .expect("error while running tauri application");

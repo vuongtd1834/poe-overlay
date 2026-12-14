@@ -26,7 +26,8 @@ log = { version = "0.4", features = ["std"] }
 # Open trade search page in the OS default browser (Rust side only; no shell plugin).
 open = "5"
 
-# Opt-in mouse side-button item copy (src/mouse_copy): LL mouse hook + SendInput, Windows only.
+# Windows only: opt-in mouse side-button item copy (src/mouse_copy: LL mouse hook + SendInput)
+# and returning focus to the game window after Search (src/window/focus_game_window.rs).
 [target.'cfg(windows)'.dependencies]
 windows-sys = { version = "0.61", features = [
   "Win32_Foundation",

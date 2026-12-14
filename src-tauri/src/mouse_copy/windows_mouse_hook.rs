@@ -19,8 +19,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
     MSLLHOOKSTRUCT, WH_MOUSE_LL, WM_QUIT, WM_XBUTTONDOWN, WM_XBUTTONUP,
 };
 
-/// Title of the PoE2 game window; presses elsewhere pass through untouched.
-const POE2_WINDOW_TITLE: &str = "Path of Exile 2";
+use crate::window::focus_game_window::POE2_WINDOW_TITLE;
 const XBUTTON1: u16 = 1;
 const XBUTTON2: u16 = 2;
 
