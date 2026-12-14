@@ -1,5 +1,24 @@
 # Changelog
 
+## Unreleased - 2026-12-14
+
+### Added
+
+- Opt-in setting `mouseCopyButton` (`off` | `mouse4` | `mouse5`, default `off`, Windows only). When set, the chosen side button copies the hovered item while Path of Exile 2 is the foreground window: the press is swallowed and one Ctrl+Alt+C is sent (1 press = 1 game action). In other windows the button passes through. Setting `off` removes the hook. Module: `src-tauri/src/mouse_copy/`. This is the only input hook/injection code and is allow-listed in `scripts/check-anti-ban-rules.sh`.
+- PoE2 1.0 game data (Exiled-Exchange-2 commit `7f0baaaf7d`). `stats.ndjson` now holds stat groups (`resolve` strategy). New `stat-group-interfaces.ts` and `stat-group-resolver.ts` pick one stat from the item's category, rarity and ref name.
+- Item categories: `Trap` (`TrapTool` -> `weapon.trap`) and `Targe` (-> `armour.shield`).
+
+### Changed
+
+- Loader: `STAT_BY_MATCH_STR_V2`, `STAT_BY_REF_V2` return raw lines (stat or group). `pseudoStatByRef` finds the pseudo-id stat in a group. `STAT_BY_MATCH_STR` and `STAT_BY_REF` keep their context-free behaviour.
+- Clipboard text: zero-width spaces (U+200B) are stripped before parsing.
+
+### Fixed
+
+- "Item not found" for PoE2 1.0 bases.
+- Mod lines with new 1.0 wording did not match their stat.
+- Items copied without the `Item Class:` line (copy starts at `Rarity:`, e.g. reward windows or the gem panel) were ignored by the clipboard watcher, and non-gem items in that form were mis-parsed as gems.
+
 ## 0.3.0 - 2026-12-08
 
 ### Fixed

@@ -1,10 +1,10 @@
 # Project Roadmap
 
-Last updated: 2026-11-26.
+Last updated: 2026-12-14.
 
 ## MVP status
 
-Code complete (2026-11-26, after two review-fix rounds). Test suite: 258 TS, 94 Rust; lint, typecheck, anti-ban check, fmt, clippy and build green.
+Code complete (2026-11-26, after two review-fix rounds). Test suite: 281 TS, 104 Rust; lint, typecheck, anti-ban check, fmt, clippy and build green.
 
 | Phase                           | Status                                 |
 | ------------------------------- | -------------------------------------- |
@@ -18,6 +18,13 @@ Code complete (2026-11-26, after two review-fix rounds). Test suite: 258 TS, 94 
 | 08 React UI + i18n              | Done                                   |
 | 09 Windows CI + smoke + docs    | Done except manual steps below         |
 | 10 Review fixes (2026-11-25/26) | Done                                   |
+
+## Unreleased (2026-12-14)
+
+| Item                                                       | Status                           |
+| ---------------------------------------------------------- | -------------------------------- |
+| PoE2 1.0 game data + stat group resolver                   | Code done; Windows smoke pending |
+| Opt-in mouse side-button copy (`mouseCopyButton`, Windows) | Code done; Windows smoke pending |
 
 ## Remaining before MVP release
 

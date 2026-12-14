@@ -1,13 +1,13 @@
 # Project Overview / PDR
 
-Last updated: 2026-11-26.
+Last updated: 2026-12-14.
 
 **poe-filter-local**: local-only Path of Exile 2 price checker. Tauri 2 (Rust) + React 19 + TypeScript. Windows target; Linux for dev/CI. Status: MVP code complete; Windows smoke, release run and VI review pending.
 
 ## Goals
 
 - Watch clipboard for item text (`Item Class:`), parse locally, show price fast.
-- Low ban risk: no input hooks or injection, no process or `Client.txt` access, no admin, no session cookies.
+- Low ban risk: no input hooks or injection, no process or `Client.txt` access, no admin, no session cookies. One exception: the opt-in mouse copy button (below), off by default.
 - EN/VI UI.
 
 ## Behavior
@@ -21,6 +21,7 @@ Last updated: 2026-11-26.
 - Artifacts, coinage, petition/runic splinters and liquid verisium have no poe.ninja overview and show no price.
 - Rate limits: the gate waits up to 4 s for a slot. Longer waits are refused and shown as a countdown; retry is manual only.
 - Window prefers a non-primary monitor and falls back to primary. Position is persisted and checked for visibility.
+- Optional mouse copy (Settings `mouseCopyButton`: `off` default, `mouse4`, `mouse5`; Windows only). With PoE2 in the foreground, the chosen side button is swallowed and sends one Ctrl+Alt+C, so the game copies the hovered item. Other windows get the normal button. `off` removes the hook. This is the single, user-approved exception to the no-hooks rule.
 
 ## Verified facts
 
@@ -38,13 +39,14 @@ poe2scout provider (trait slot only), pseudo stat totals, code signing, auto dat
 
 ## Success criteria (spec §12)
 
-| Criterion                          | How checked                             |
-| ---------------------------------- | --------------------------------------- |
-| Price < 500 ms warm                | Windows smoke #15                       |
-| Zero server 429 under rapid clicks | Smoke #4; limiter + gate tests          |
-| No hook/injection code             | `scripts/check-anti-ban-rules.sh` in CI |
-| All labels EN + VI                 | i18n key-parity test; smoke #10         |
-| Correct monitor choice             | Smoke #7, #9                            |
-| Test suite green                   | 258 TS, 94 Rust                         |
+| Criterion                                    | How checked                             |
+| -------------------------------------------- | --------------------------------------- |
+| Price < 500 ms warm                          | Windows smoke #15                       |
+| Zero server 429 under rapid clicks           | Smoke #4; limiter + gate tests          |
+| No hook/injection code outside `mouse_copy/` | `scripts/check-anti-ban-rules.sh` in CI |
+| Mouse copy only when opted in                | Smoke #21-#23                           |
+| All labels EN + VI                           | i18n key-parity test; smoke #10         |
+| Correct monitor choice                       | Smoke #7, #9                            |
+| Test suite green                             | 281 TS, 104 Rust                        |
 
 Spec: `plans/reports/brainstorm-261125-2140-poe2-local-price-checker-spec.md`. Plan: `plans/261125-2140-poe2-local-price-checker/`. Roadmap: [project-roadmap.md](./project-roadmap.md).
