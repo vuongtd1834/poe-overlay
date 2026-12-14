@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import type { AppLanguage, League, Settings } from "./tauri-contract-types";
+import type { AppLanguage, League, MouseCopyButton, Settings } from "./tauri-contract-types";
 
 /** Mirrors Rust `clamp_ninja_ttl_min` (settings_model.rs). */
 const MIN_TTL_MIN = 5;
@@ -89,6 +89,20 @@ export function SettingsDialog({
           }
         />
       </label>
+      <label>
+        {t("settings.mouseCopy")}
+        <select
+          value={draft.mouseCopyButton}
+          onChange={(e) =>
+            setDraft({ ...draft, mouseCopyButton: e.target.value as MouseCopyButton })
+          }
+        >
+          <option value="off">{t("settings.mouseCopyOff")}</option>
+          <option value="mouse4">{t("settings.mouseCopyMouse4")}</option>
+          <option value="mouse5">{t("settings.mouseCopyMouse5")}</option>
+        </select>
+      </label>
+      {draft.mouseCopyButton !== "off" && <p className="hint">{t("settings.mouseCopyHint")}</p>}
       <label className="inline">
         <input
           type="checkbox"

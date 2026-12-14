@@ -15,6 +15,7 @@ export const defaultSettings: Settings = {
   paused: false,
   windowPos: null,
   debug: false,
+  mouseCopyButton: "off",
 };
 
 export function createFakeBridge(overrides: Partial<TauriBridge> = {}) {

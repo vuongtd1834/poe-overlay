@@ -26,6 +26,16 @@ log = { version = "0.4", features = ["std"] }
 # Open trade search page in the OS default browser (Rust side only; no shell plugin).
 open = "5"
 
+# Opt-in mouse side-button item copy (src/mouse_copy): LL mouse hook + SendInput, Windows only.
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Threading",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_WindowsAndMessaging",
+] }
+
 [dev-dependencies]
 wiremock = "0.6"
 tempfile = "3"

@@ -6,6 +6,7 @@ mod commands;
 pub mod fs_atomic;
 pub mod http_client;
 mod logging_setup;
+mod mouse_copy;
 pub mod price;
 pub mod rate_limit;
 mod settings;
@@ -40,6 +41,9 @@ pub fn run() {
                 window::window_placement::place_and_show(&w, store, loaded.settings.window_pos);
             }
             clipboard::clipboard_watcher::spawn(app.handle().clone(), watcher);
+            let mouse_copy = mouse_copy::MouseCopyController::default();
+            mouse_copy.apply(loaded.settings.mouse_copy_button);
+            app.manage(mouse_copy);
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![

@@ -1,7 +1,8 @@
 //! Settings commands. `get_settings` returns the load result once (with `recovered` flag).
 //! `save_settings` merges UI edits onto the stored file (Rust-owned fields kept) and applies
-//! TTL/debug changes live.
+//! TTL/debug/mouse-copy changes live.
 use crate::logging_setup;
+use crate::mouse_copy::MouseCopyController;
 use crate::price::poe_ninja_provider::PoeNinjaProvider;
 use crate::settings::{settings_model::*, settings_store::SettingsStore};
 use crate::AppError;
@@ -18,6 +19,7 @@ pub fn get_settings(store: State<'_, Arc<SettingsStore>>) -> LoadedSettings {
 pub fn save_settings(
     store: State<'_, Arc<SettingsStore>>,
     provider: State<'_, PoeNinjaProvider>,
+    mouse_copy: State<'_, MouseCopyController>,
     settings: Settings,
 ) -> Result<Settings, AppError> {
     let saved = store
@@ -27,5 +29,6 @@ pub fn save_settings(
         })?;
     provider.set_ttl_min(saved.ninja_ttl_min);
     logging_setup::apply_debug(saved.debug);
+    mouse_copy.apply(saved.mouse_copy_button);
     Ok(saved)
 }

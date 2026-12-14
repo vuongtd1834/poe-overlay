@@ -9,6 +9,9 @@ export type AppError =
 
 export type AppLanguage = "en" | "vi";
 
+/** Mirrors Rust `MouseCopyButton`: side button that sends Ctrl+Alt+C to PoE2 (Windows). */
+export type MouseCopyButton = "off" | "mouse4" | "mouse5";
+
 export interface Settings {
   league: string;
   language: AppLanguage;
@@ -16,6 +19,7 @@ export interface Settings {
   paused: boolean;
   windowPos: { x: number; y: number } | null;
   debug: boolean;
+  mouseCopyButton: MouseCopyButton;
 }
 
 export interface LoadedSettings {

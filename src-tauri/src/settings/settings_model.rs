@@ -8,6 +8,22 @@ pub struct WindowPos {
     pub y: i32,
 }
 
+/// Optional mouse side button that copies the hovered item (sends Ctrl+Alt+C to PoE2).
+/// Off by default: enabling it installs a Windows mouse hook (see `mouse_copy`).
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum MouseCopyButton {
+    /// XButton1 ("back")
+    Mouse4,
+    /// XButton2 ("forward")
+    Mouse5,
+    /// Unknown values in a hand-edited file also map here instead of resetting all settings
+    /// (serde requires the `other` variant to be last).
+    #[default]
+    #[serde(other)]
+    Off,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase", default)]
 pub struct Settings {
@@ -18,6 +34,7 @@ pub struct Settings {
     pub paused: bool,
     pub window_pos: Option<WindowPos>,
     pub debug: bool,
+    pub mouse_copy_button: MouseCopyButton,
 }
 
 impl Default for Settings {
@@ -29,6 +46,7 @@ impl Default for Settings {
             paused: false,
             window_pos: None,
             debug: false,
+            mouse_copy_button: MouseCopyButton::Off,
         }
     }
 }
@@ -55,6 +73,7 @@ impl Settings {
         self.language = edits.language.clone();
         self.ninja_ttl_min = clamp_ninja_ttl_min(edits.ninja_ttl_min);
         self.debug = edits.debug;
+        self.mouse_copy_button = edits.mouse_copy_button;
     }
 }
 
@@ -81,6 +100,7 @@ mod tests {
                 "debug",
                 "language",
                 "league",
+                "mouseCopyButton",
                 "ninjaTtlMin",
                 "paused",
                 "windowPos"
@@ -109,12 +129,14 @@ mod tests {
             debug: true,
             paused: false,
             window_pos: None,
+            mouse_copy_button: MouseCopyButton::Mouse5,
         };
         stored.merge_user_edits(&edits);
         assert_eq!(stored.league, "Dawn");
         assert_eq!(stored.language, "vi");
         assert_eq!(stored.ninja_ttl_min, 5);
         assert!(stored.debug && stored.paused);
+        assert_eq!(stored.mouse_copy_button, MouseCopyButton::Mouse5);
         assert_eq!(stored.window_pos, Some(WindowPos { x: 1, y: 2 }));
     }
 
@@ -123,5 +145,17 @@ mod tests {
         let s: Settings = serde_json::from_str(r#"{"league":"Dawn"}"#).unwrap();
         assert_eq!(s.league, "Dawn");
         assert_eq!(s.ninja_ttl_min, 45);
+        assert_eq!(s.mouse_copy_button, MouseCopyButton::Off);
+    }
+
+    #[test]
+    fn mouse_copy_button_serde() {
+        let s: Settings = serde_json::from_str(r#"{"mouseCopyButton":"mouse5"}"#).unwrap();
+        assert_eq!(s.mouse_copy_button, MouseCopyButton::Mouse5);
+        // Unknown value falls back to Off instead of failing the whole file.
+        let s: Settings = serde_json::from_str(r#"{"mouseCopyButton":"mouse9"}"#).unwrap();
+        assert_eq!(s.mouse_copy_button, MouseCopyButton::Off);
+        let v = serde_json::to_value(MouseCopyButton::Mouse4).unwrap();
+        assert_eq!(v, "mouse4");
     }
 }
