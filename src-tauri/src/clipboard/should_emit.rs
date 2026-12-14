@@ -6,6 +6,11 @@
 //! would wipe its search results and filter edits each time.
 
 pub const ITEM_PREFIX: &str = "Item Class:";
+/// Some in-game panels (e.g. gem/skill panel, reward windows) copy items WITHOUT the
+/// "Item Class:" line; such text starts at the rarity line. The parser handles both forms.
+pub const RARITY_PREFIX: &str = "Rarity: ";
+/// Section separator present in every item copy; guards the looser rarity-first form.
+pub const SECTION_SEPARATOR: &str = "\n--------";
 pub const MAX_ITEM_BYTES: usize = 16 * 1024;
 
 /// FNV-1a 64-bit; stable, dependency-free, enough for change detection.
@@ -18,9 +23,12 @@ pub fn hash_text(text: &str) -> u64 {
     h
 }
 
-/// True for PoE item text within the size cap.
+/// True for PoE item text within the size cap: "Item Class:" first, or rarity-first with
+/// at least one item section separator.
 pub fn is_item_text(text: &str) -> bool {
-    text.len() <= MAX_ITEM_BYTES && text.starts_with(ITEM_PREFIX)
+    text.len() <= MAX_ITEM_BYTES
+        && (text.starts_with(ITEM_PREFIX)
+            || (text.starts_with(RARITY_PREFIX) && text.contains(SECTION_SEPARATOR)))
 }
 
 /// Returns `Some(hash)` when `text` is an item that differs from the last emitted one.
@@ -50,6 +58,18 @@ mod tests {
         assert_eq!(should_emit("hello", None), None);
         assert_eq!(should_emit(" Item Class: x", None), None);
         assert!(!is_item_text("hello"));
+    }
+
+    #[test]
+    fn accepts_item_copied_without_item_class_line() {
+        let gem = "Rarity: Gem\nProjected Mirage\n--------\nLevel: 14";
+        assert!(is_item_text(gem));
+        let crlf = "Rarity: Rare\r\nGrim Bane\r\nVaal Mask\r\n--------\r\nItem Level: 80";
+        assert!(is_item_text(crlf));
+        // Rarity-first text without item sections is not an item.
+        assert!(!is_item_text("Rarity: rare drops today"));
+        assert!(!is_item_text("Rarity: X\nfoo"));
+        assert_eq!(should_emit(gem, None), Some(hash_text(gem)));
     }
 
     #[test]

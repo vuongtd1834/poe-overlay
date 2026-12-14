@@ -226,3 +226,16 @@ describe("parseItem: error boundary", () => {
     }
   });
 });
+
+describe("parseItem: copies without the Item Class line", () => {
+  // Some in-game panels (reward windows, gem panel) start the copy at "Rarity:".
+  it.each(["rare-item", "magic-item", "normal-shield", "unique-item", "uncut-skill-gem"])(
+    "%s parses the same",
+    (name) => {
+      const full = parseOk(name);
+      const stripped = parseItem(fixture(name).replace(/^Item Class: [^\n]*\r?\n/, ""));
+      if (!stripped.ok) throw new Error(`${stripped.error.code} ${stripped.error.message}`);
+      expect(summarize(stripped.value)).toEqual(summarize(full));
+    },
+  );
+});

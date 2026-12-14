@@ -23,13 +23,9 @@ const LANGUAGE_DETECTOR = [
 export function parseNamePlate(section: string[]) {
   let line = section.shift();
 
-  let missingItemClass = false;
-
   if (!line?.startsWith(_$.ITEM_CLASS)) {
-    // HACK: Meta skill gems
-    if (line && section.unshift(line) && isItemMissingItemClass(section)) {
-      missingItemClass = true;
-    } else {
+    // Copied without the "Item Class:" line: section starts at "Rarity:".
+    if (!(line && section.unshift(line) && isItemMissingItemClass(section))) {
       // figure out if this was an issue with wrong language, or a bug
       const langFound = LANGUAGE_DETECTOR.find(({ rarityLine }) =>
         section[1]?.startsWith(rarityLine),
@@ -100,9 +96,7 @@ export function parseNamePlate(section: string[]) {
       break;
   }
 
-  if (missingItemClass) {
-    item.category = ItemCategory.Gem;
-  }
-
+  // Copies without "Item Class:" (reward windows, gem panel) get their category from the
+  // rarity line ("Rarity: Gem" above) or from the base-type lookup later, like normal copies.
   return ok(item);
 }
