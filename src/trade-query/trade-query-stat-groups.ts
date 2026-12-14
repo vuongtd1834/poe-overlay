@@ -8,7 +8,7 @@
  * `disabled: true` so the website link keeps the toggles; the API call does
  * not need them.
  */
-import { STAT_BY_REF } from "../assets/data";
+import { STAT_BY_REF, pseudoStatByRef } from "../assets/data";
 import { ItemCategory } from "../parser/meta";
 import { ModifierType } from "../parser/modifiers";
 import type { ParsedItem } from "../parser/parsed-item";
@@ -45,7 +45,7 @@ function applyInternalFilters(query: TradeQuery["query"], stats: StatFilter[], i
 
     if (stat.tradeId[0] === "item.has_empty_modifier") {
       const text = EMPTY_MODIFIER_TEXT[stat.option!.value as ItemHasEmptyModifier];
-      const id = STAT_BY_REF(text)?.trade.ids[ModifierType.Pseudo]?.[0];
+      const id = pseudoStatByRef(text)?.trade.ids[ModifierType.Pseudo]?.[0];
       if (id) {
         query.stats.push({
           type: "count",

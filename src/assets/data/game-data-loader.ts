@@ -25,8 +25,10 @@ import type {
   StatMatcher,
   TranslationDict,
 } from "./game-data-interfaces";
+import { isStatGroup, statMatches, statsOf, type StatOrGroup } from "./stat-group-interfaces";
 
 export * from "./game-data-interfaces";
+export * from "./stat-group-interfaces";
 export * from "./trade-data-registry";
 
 /** Where raw ndjson text comes from. */
@@ -59,8 +61,9 @@ export let TAG_TO_CATALYST: Record<string, string> = {};
 type ItemKey = `${BaseType["namespace"]}::${string}`;
 const itemsByName = new Map<ItemKey, BaseType[]>();
 const itemsByRef = new Map<ItemKey, BaseType[]>();
-const statsByRef = new Map<string, Stat>();
-const statsByMatcher = new Map<string, { matcher: StatMatcher; stat: Stat }>();
+// Keys point at the whole ndjson line (single stat or 1.0 stat group), first line wins.
+const statsByRef = new Map<string, StatOrGroup>();
+const statsByMatcher = new Map<string, StatOrGroup>();
 let allItems: BaseType[] = [];
 let allStats: Stat[] = [];
 let initPromise: Promise<void> | undefined;
@@ -97,11 +100,37 @@ export function ITEM_BY_TRANSLATED(ns: BaseType["namespace"], name: string) {
 export function ITEM_BY_REF(ns: BaseType["namespace"], name: string) {
   return lookup(itemsByRef, ns, name);
 }
-export function STAT_BY_MATCH_STR(name: string) {
-  return statsByMatcher.get(name);
+/** Raw line (stat or group) owning matcher text `matchStr`; resolve groups with item context. */
+export function STAT_BY_MATCH_STR_V2(matchStr: string): StatOrGroup | undefined {
+  return statsByMatcher.get(matchStr);
 }
-export function STAT_BY_REF(ref: string) {
+/** Context-free lookup: a group only answers when exactly one member has the matcher. */
+export function STAT_BY_MATCH_STR(
+  matchStr: string,
+): { matcher: StatMatcher; stat: Stat } | undefined {
+  const line = statsByMatcher.get(matchStr);
+  if (!line) return undefined;
+  const stats = statsOf(line).filter((st) => statMatches(st, matchStr));
+  if (stats.length !== 1) return undefined;
+  const matcher = stats[0].matchers.find((m) => m.string === matchStr || m.advanced === matchStr)!;
+  return { matcher, stat: stats[0] };
+}
+/** Raw line (stat or group) for a stat ref. */
+export function STAT_BY_REF_V2(ref: string): StatOrGroup | undefined {
   return statsByRef.get(ref);
+}
+/** First stat with exactly this ref (group members included). */
+export function STAT_BY_REF(ref: string): Stat | undefined {
+  const line = statsByRef.get(ref);
+  return line && statsOf(line).find((st) => st.ref === ref);
+}
+/** Stat with this ref that has a pseudo trade id (groups may mix pseudo and explicit). */
+export function pseudoStatByRef(ref: string): Stat | undefined {
+  const line = statsByRef.get(ref);
+  if (line && isStatGroup(line)) {
+    return line.stats.find((st) => st.ref === ref && "pseudo" in st.trade.ids);
+  }
+  return line;
 }
 /** All stats whose raw ndjson text could contain `includes` (EE2 helper). */
 export function* STATS_ITERATOR(includes: string, andIncludes: string[] = []): Generator<Stat> {
@@ -121,7 +150,7 @@ export function stat(text: string) {
   return text;
 }
 
-function buildIndexes(items: BaseType[], stats: Stat[]) {
+function buildIndexes(items: BaseType[], stats: StatOrGroup[]) {
   itemsByName.clear();
   itemsByRef.clear();
   statsByRef.clear();
@@ -130,14 +159,15 @@ function buildIndexes(items: BaseType[], stats: Stat[]) {
     pushTo(itemsByName, `${rec.namespace}::${rec.name}`, rec);
     pushTo(itemsByRef, `${rec.namespace}::${rec.refName}`, rec);
   }
-  for (const s of stats) {
-    statsByRef.set(s.ref, s);
-    for (const matcher of s.matchers) {
-      if (!statsByMatcher.has(matcher.string)) {
-        statsByMatcher.set(matcher.string, { matcher, stat: s });
-      }
-      if (matcher.advanced && !statsByMatcher.has(matcher.advanced)) {
-        statsByMatcher.set(matcher.advanced, { matcher, stat: s });
+  const setFirst = (map: Map<string, StatOrGroup>, key: string, line: StatOrGroup) => {
+    if (!map.has(key)) map.set(key, line);
+  };
+  for (const line of stats) {
+    for (const s of statsOf(line)) {
+      setFirst(statsByRef, s.ref, line);
+      for (const matcher of s.matchers) {
+        setFirst(statsByMatcher, matcher.string, line);
+        if (matcher.advanced) setFirst(statsByMatcher, matcher.advanced, line);
       }
     }
   }
@@ -165,8 +195,9 @@ export function initGameData(source: GameDataSource = fetchDataSource): Promise<
       source.loadText("stats.ndjson"),
     ]);
     allItems = parseNdjson<BaseType>(itemsText);
-    allStats = parseNdjson<Stat>(statsText);
-    buildIndexes(allItems, allStats);
+    const statLines = parseNdjson<StatOrGroup>(statsText);
+    allStats = statLines.flatMap(statsOf);
+    buildIndexes(allItems, statLines);
     CLIENT_STRINGS = CLIENT_STRINGS_EN;
     CLIENT_STRINGS_REF = CLIENT_STRINGS_EN;
     buildDerived(allItems);

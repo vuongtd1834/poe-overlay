@@ -180,6 +180,8 @@ export function getMaxSockets(item: ParsedItem) {
     case ItemCategory.Wand:
     case ItemCategory.Buckler:
     case ItemCategory.Sceptre:
+    case ItemCategory.Trap:
+    case ItemCategory.Targe:
       return 1;
     default:
       return 0;

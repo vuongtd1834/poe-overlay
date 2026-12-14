@@ -3,6 +3,8 @@ poe-filter-local third-party notices
 Exiled Exchange 2 (EE2) - MIT License
   https://github.com/kvan7/Exiled-Exchange-2  (branch master)
   Ported from commit cca30662bf31eaf38bd711e2ec1a6b899a06c40e (2026-09-06)
+  Game data (items/stats ndjson) and stat-group resolver updated from
+  commit 7f0baaaf7d (2026-12-13, PoE2 1.0 data)
 
 Portions of the item parser, game-data loader, item/stat data
 (public/data/en/items.ndjson, public/data/en/stats.ndjson, client strings),

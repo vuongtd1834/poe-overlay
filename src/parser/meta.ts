@@ -69,6 +69,9 @@ export enum ItemCategory {
   Talisman = "Talisman",
   Augment = "Augment",
   Wombgift = "BrequelFruit",
+  // 1.0 classes (values are items.ndjson `craftable.category`)
+  Trap = "TrapTool",
+  Targe = "Targe",
 }
 
 export const WEAPON_ONE_HANDED_MELEE = new Set([
@@ -85,6 +88,7 @@ export const WEAPON_ONE_HANDED_MELEE = new Set([
 export const WEAPON_ONE_HANDED = new Set([
   ItemCategory.Sceptre,
   ItemCategory.Wand,
+  ItemCategory.Trap,
   ...WEAPON_ONE_HANDED_MELEE,
 ]);
 
@@ -118,6 +122,7 @@ export const ARMOUR = new Set([
   ItemCategory.Shield,
   ItemCategory.Focus,
   ItemCategory.Buckler,
+  ItemCategory.Targe,
 ]);
 
 export const ACCESSORY = new Set([
@@ -139,6 +144,7 @@ export const GRANTS_SKILL = new Set([
   ItemCategory.Spear,
   ItemCategory.Shield,
   ItemCategory.Buckler,
+  ItemCategory.Targe,
 ]);
 
 export const GEM = new Set([

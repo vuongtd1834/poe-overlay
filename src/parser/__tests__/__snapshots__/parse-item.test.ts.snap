@@ -146,7 +146,7 @@ exports[`parseItem: fixtures > charm-quality snapshot 1`] = `
     [
       "explicit",
       [
-        "#% increased Charges",
+        "#% increased maximum Charges",
       ],
     ],
   ],
@@ -467,7 +467,7 @@ exports[`parseItem: fixtures > meta-skill-gem snapshot 1`] = `
   "mods": [],
   "quality": undefined,
   "rarity": undefined,
-  "ref": "Mirage Archer",
+  "ref": "Projected Mirage",
   "unidentified": false,
   "unknown": [],
 }
@@ -555,7 +555,7 @@ exports[`parseItem: fixtures > normal-item snapshot 1`] = `
 exports[`parseItem: fixtures > normal-shield snapshot 1`] = `
 {
   "advanced": false,
-  "category": "Shield",
+  "category": "Targe",
   "corrupted": false,
   "itemLevel": 54,
   "mods": [

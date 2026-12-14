@@ -4,9 +4,10 @@
  */
 import {
   CLIENT_STRINGS_REF as _$REF,
-  STAT_BY_MATCH_STR,
+  STAT_BY_MATCH_STR_V2,
   StatBetter,
   TRADE_STAT_BY_MATCH_STR,
+  isStatGroup,
 } from "../assets/data";
 import type { StatMatcher, Stat, BaseType } from "../assets/data";
 import { ModifierType } from "./modifiers";
@@ -15,7 +16,8 @@ import { parseRoll } from "./stat-roll-parsing";
 
 export { linesToStatStrings } from "./stat-line-tokenizer";
 export { getRollOrMinmaxAvg } from "./stat-roll-parsing";
-import { ItemCategory } from "./meta";
+import { resolveStatGroup, type StatResolveContext } from "./stat-group-resolver";
+export type { StatResolveContext } from "./stat-group-resolver";
 
 // This file is a little messy and scary,
 // but that's how stats translations are parsed :-D
@@ -38,7 +40,7 @@ export interface ParsedStat {
 export function tryParseTranslation(
   stat: StatString,
   modType: ModifierType,
-  itemCategory: ItemCategory | undefined,
+  resolveContext: StatResolveContext = {},
 ): ParsedStat | undefined {
   let backupParsedStat: ParsedStat | undefined;
   let backupParsedCombination;
@@ -47,7 +49,7 @@ export function tryParseTranslation(
     const found = findAndResolveTranslation({
       matchStr: combination.stat,
       modType: modType,
-      itemCategory: itemCategory,
+      ...resolveContext,
       roll: combination.values.length === 1 ? combination.values[0].roll : undefined,
     });
     const realType = modType === ModifierType.AddedAugment ? ModifierType.Augment : modType;
@@ -107,10 +109,9 @@ function trySecondaryParseTranslation(stat: string): ParsedStat | undefined {
   return { stat: statLine, translation: statLine.matchers[0] };
 }
 
-interface FindResolveParams {
+interface FindResolveParams extends StatResolveContext {
   matchStr: string;
   modType: ModifierType;
-  itemCategory: ItemCategory | undefined;
   roll: number | undefined;
 }
 
@@ -118,7 +119,9 @@ function findAndResolveTranslation(
   params: FindResolveParams,
 ): { matcher: StatMatcher; stat: Stat } | undefined {
   const { matchStr } = params;
-  const statOrGroup = STAT_BY_MATCH_STR(matchStr);
-
-  return statOrGroup;
+  const line = STAT_BY_MATCH_STR_V2(matchStr);
+  if (!line) return undefined;
+  const stat = isStatGroup(line) ? resolveStatGroup(line, params) : line;
+  const matcher = stat?.matchers.find((m) => m.string === matchStr || m.advanced === matchStr);
+  return stat && matcher ? { stat, matcher } : undefined;
 }

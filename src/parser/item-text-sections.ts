@@ -5,6 +5,8 @@
 import { CLIENT_STRINGS as _$ } from "../assets/data";
 
 export function itemTextToSections(text: string) {
+  // 1.0 copies gem icons as zero-width spaces; they would break name/stat matching.
+  text = text.replaceAll("\u200b", "");
   const lines = text.split(/\r?\n/);
   if (lines[lines.length - 1] === "") {
     lines.pop();

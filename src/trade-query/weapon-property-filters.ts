@@ -42,6 +42,7 @@ const PDPS_CATEGORIES = new Set<ItemCategory | undefined>([
   ItemCategory.Crossbow,
   ItemCategory.Spear,
   ItemCategory.Flail,
+  ItemCategory.Trap,
 ]);
 
 /** @returns true when at least one weapon property row was emitted */

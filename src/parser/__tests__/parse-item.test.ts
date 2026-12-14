@@ -39,14 +39,14 @@ const EXPECTED: Record<string, [ItemRarity | undefined, ItemCategory, string]> =
   "unique-item": [ItemRarity.Unique, ItemCategory.Focus, "The Eternal Spark"],
   "rare-with-implicit": [ItemRarity.Rare, ItemCategory.Ring, "Prismatic Ring"],
   "wand-rare-item": [ItemRarity.Rare, ItemCategory.Wand, "Withered Wand"],
-  "normal-shield": [ItemRarity.Normal, ItemCategory.Shield, "Polished Targe"],
+  "normal-shield": [ItemRarity.Normal, ItemCategory.Targe, "Polished Targe"],
   "two-implicit-item": [ItemRarity.Rare, ItemCategory.Belt, "Ornate Belt"],
   "rare-map": [ItemRarity.Rare, ItemCategory.Map, "Waystone (Tier 14)"],
   "fractured-item": [ItemRarity.Rare, ItemCategory.Bow, "Obliterator Bow"],
   "charm-quality": [ItemRarity.Magic, ItemCategory.Charm, "Silver Charm"],
   "unidentified-base": [ItemRarity.Rare, ItemCategory.Wand, "Volatile Wand"],
   "uncut-skill-gem": [undefined, ItemCategory.Currency, "Uncut Skill Gem (Level 19)"],
-  "meta-skill-gem": [undefined, ItemCategory.Gem, "Mirage Archer"],
+  "meta-skill-gem": [undefined, ItemCategory.Gem, "Projected Mirage"],
 };
 
 describe("parseItem: fixtures", () => {

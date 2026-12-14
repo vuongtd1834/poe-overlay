@@ -368,6 +368,12 @@ exports[`buildTradeQuery: snapshots > high-damage-rare-item 1`] = `
       {
         "filters": [
           {
+            "id": "explicit.stat_691932474",
+            "value": {
+              "min": 175
+            }
+          },
+          {
             "id": "explicit.stat_1202301673",
             "value": {
               "min": 7
@@ -381,26 +387,6 @@ exports[`buildTradeQuery: snapshots > high-damage-rare-item 1`] = `
           }
         ],
         "type": "and"
-      },
-      {
-        "filters": [
-          {
-            "id": "explicit.stat_691932474",
-            "value": {
-              "min": 175
-            }
-          },
-          {
-            "id": "explicit.stat_803737631",
-            "value": {
-              "min": 175
-            }
-          }
-        ],
-        "type": "count",
-        "value": {
-          "min": 1
-        }
       }
     ],
     "status": {
@@ -794,6 +780,12 @@ exports[`buildTradeQuery: snapshots > rare-item 1`] = `
       {
         "filters": [
           {
+            "id": "explicit.stat_691932474",
+            "value": {
+              "min": 51
+            }
+          },
+          {
             "id": "explicit.stat_1263695895",
             "value": {
               "min": 15
@@ -801,26 +793,6 @@ exports[`buildTradeQuery: snapshots > rare-item 1`] = `
           }
         ],
         "type": "and"
-      },
-      {
-        "filters": [
-          {
-            "id": "explicit.stat_691932474",
-            "value": {
-              "min": 51
-            }
-          },
-          {
-            "id": "explicit.stat_803737631",
-            "value": {
-              "min": 51
-            }
-          }
-        ],
-        "type": "count",
-        "value": {
-          "min": 1
-        }
       }
     ],
     "status": {

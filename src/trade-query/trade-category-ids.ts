@@ -47,6 +47,8 @@ export const CATEGORY_TO_TRADE_ID = new Map<ItemCategory, string>([
   [ItemCategory.Spear, "weapon.spear"],
   [ItemCategory.Flail, "weapon.flail"],
   [ItemCategory.Buckler, "armour.buckler"],
+  [ItemCategory.Targe, "armour.shield"],
+  [ItemCategory.Trap, "weapon.trap"],
   [ItemCategory.Tablet, "map.tablet"],
   [ItemCategory.MapFragment, "map.fragment"],
   [ItemCategory.Talisman, "weapon.talisman"],

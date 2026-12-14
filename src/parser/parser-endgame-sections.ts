@@ -81,7 +81,7 @@ export function parseLogbookArea(section: string[], item: ParsedItem) {
 
   const { modType, lines } = parseModType(section.slice(2));
   for (const line of lines) {
-    const found = tryParseTranslation({ string: line, unscalable: false }, modType, undefined);
+    const found = tryParseTranslation({ string: line, unscalable: false }, modType);
     if (found) {
       areaMods.push({
         info: { tags: [], type: modType },

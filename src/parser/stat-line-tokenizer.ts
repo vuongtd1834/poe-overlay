@@ -86,7 +86,8 @@ export function* _statPlaceholderGenerator(stat: string) {
     bounds?: { min: number; max: number };
   }> = [];
   const withPlaceholders = stat
-    .replace(/\(\)/gm, "") // when GGG didn't provide advanced desc, like in "Passives in Radius of Wicked Ward() can be Allocated"
+    .replaceAll("()", "") // when GGG didn't provide advanced desc, like in "Passives in Radius of Wicked Ward() can be Allocated"
+    .replaceAll("(...)", "") // stat value ranges described textually (1.0 advanced copy)
     .replace(
       /(?<value>(?<!\d|\))[+-]?\d+(?:\.\d+)?)(?:\((?<min>.[^)-]*)(?:-(?<max>[^)]+))?\))?/gm,
       (_, roll: string, min?: string, max?: string) => {
