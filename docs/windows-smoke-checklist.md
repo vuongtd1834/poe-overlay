@@ -35,6 +35,7 @@ Run on Windows with the EN PoE2 client, using the unsigned installer from the dr
 | 22  | With Mouse 5 set, press Mouse 5 in another app (e.g. browser, Explorer)                                | Normal side-button behaviour (passes through); no copy triggered                                                                              |        |
 | 23  | Set "Mouse copy button" back to Off, save. In PoE2, press Mouse 5                                      | Normal side-button behaviour; no copy triggered (hook removed)                                                                                |        |
 | 24  | Copy an item from PoE2 1.0 (e.g. Trap or Targe base) with Ctrl+C or Ctrl+Alt+C                         | Item parsed, not "item not found"; mods matched                                                                                               |        |
+| 25  | Copy item, click Search in the app, then hover another item in PoE2 and press Ctrl+Alt+C (or Mouse 5)  | Game is focused again after Search; the new item replaces the old one and its results                                                         |        |
 
 ## Also verify (unverified at dev time)
 

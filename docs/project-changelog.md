@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased - 2026-12-14
+
+### Fixed
+
+- After clicking Search, the next in-game Ctrl+Alt+C or mouse copy button did nothing: our window kept keyboard focus, so the game never copied the item. Search now hands focus back to the Path of Exile 2 window (Windows, `focus_game_window` command; minimised game is left alone).
+
 ## 0.4.0 - 2026-12-14
 
 ### Added
